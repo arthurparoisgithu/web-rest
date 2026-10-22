@@ -6,7 +6,7 @@ export const IMAGES = {
   mockupAvocatBefore: 'https://cdn.abacus.ai/images/7244c8f8-9a96-49eb-8471-382cdcbed15c.png',
   mockupAvocatAfter: 'https://cdn.abacus.ai/images/18063171-93eb-4a10-9cfa-69547c3dfe57.png',
   heroBackground: 'https://cdn.abacus.ai/images/08dd4d93-474c-43a7-ba33-eaba9767bf2f.jpg',
-  arthurPortrait: 'https://cdn.abacus.ai/images/871e1ea9-63c5-4cbf-88b8-7cc4b4ec7bdc.png',
+  arthurPortrait: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/arthur-parois.jpg`,
 } as const
 
 export const CONTACT = {

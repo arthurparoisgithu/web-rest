@@ -25,7 +25,7 @@ export function APropos() {
           <div className="relative aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-lg bg-muted shadow-[0_18px_40px_-12px_rgb(15_30_61_/_0.22)]">
             <Image
               src={IMAGES.arthurPortrait}
-              alt={`Portrait studio de ${CONTACT.founder}, fondateur de WebReset`}
+              alt={`Portrait de ${CONTACT.founder}, fondateur de WebReset`}
               fill
               sizes="(min-width: 1024px) 420px, 100vw"
               className="object-cover"
