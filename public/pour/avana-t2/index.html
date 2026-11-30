@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WebReset pour Avana Conciergerie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C2B39'/%3E%3Cpath d='M22 11a8 8 0 1 0 2 6' fill='none' stroke='%23F5C518' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M23 5v7h-7' fill='none' stroke='%23F5C518' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --encre:#1C2B39; --encre-2:#2C3E4F; --calque:#F3F5F4; --papier:#fff; --beton:#C9CFCC; --gris:#5D6B72; --metre:#F5C518; --metre-fonce:#C99A00; --r:18px;
+          --display:"Bricolage Grotesque","Arial Narrow",sans-serif; --texte:"Public Sans",system-ui,sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--calque); color:var(--encre); font:400 17px/1.6 var(--texte); -webkit-font-smoothing:antialiased; }
+  img { max-width:100%; display:block; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--metre-fonce); outline-offset:3px; }
+  .wrap { width:min(1040px, 100% - 40px); margin-inline:auto; }
+  .top { border-bottom:1px solid var(--beton); background:var(--calque); }
+  .top .wrap { display:flex; align-items:center; gap:16px; height:64px; }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; font:800 21px/1 var(--display); letter-spacing:-.02em; }
+  .logo svg { width:28px; height:28px; }
+  .pour { margin-left:auto; font-size:14px; color:var(--gris); }
+  .pour b { color:var(--encre); font-weight:600; }
+
+  header.intro { padding:52px 0 30px; }
+  h1 { font:800 clamp(38px, 6vw, 72px)/.98 var(--display); letter-spacing:-.03em; margin:0 0 18px; max-width:14em; }
+  .intro p { font-size:19px; color:var(--encre-2); max-width:38em; margin:0; }
+  .astuce { display:inline-flex; align-items:center; gap:8px; margin-top:22px; font-size:15px; font-weight:600; background:var(--papier); border:1px solid var(--beton); padding:8px 14px; border-radius:99px; }
+
+  .paires { display:grid; gap:34px; padding-bottom:20px; }
+  .paire { margin:0; }
+  .paire figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
+  .duo { position:relative; border-radius:var(--r); overflow:hidden; background:#ccc; user-select:none; touch-action:pan-y; box-shadow:0 30px 60px -32px rgba(28,43,57,.45); }
+  .duo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .duo .b { clip-path:inset(0 0 0 var(--p, 50%)); }
+  .duo .l { position:absolute; top:0; bottom:0; left:var(--p, 50%); width:4px; margin-left:-2px; background:repeating-linear-gradient(var(--encre) 0 2px, var(--metre) 2px 14px); pointer-events:none; }
+  .duo input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:ew-resize; }
+  .duo .t { position:absolute; top:14px; padding:7px 13px; border-radius:99px; font:600 14px/1 var(--texte); pointer-events:none; }
+  .duo .t.g { left:14px; background:rgba(28,43,57,.85); color:#fff; } .duo .t.d { right:14px; background:var(--metre); color:var(--encre); }
+  .duo .h { position:absolute; top:50%; left:var(--p, 50%); width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; background:var(--metre); border:3px solid var(--encre); display:grid; place-items:center; pointer-events:none; }
+  .duo input:focus-visible ~ .h { outline:3px solid #fff; outline-offset:3px; }
+
+  .chiffre { margin:46px 0 0; padding:26px 28px; background:var(--encre); color:#fff; border-radius:var(--r); display:grid; grid-template-columns:auto 1fr; gap:10px 26px; align-items:center; }
+  .chiffre strong { font:800 clamp(40px, 6vw, 58px)/1 var(--display); color:var(--metre); letter-spacing:-.03em; }
+  .chiffre p { margin:0; font-size:16px; color:#dfe5e3; }
+  .chiffre small { grid-column:1 / -1; color:#9fb0ad; font-size:13px; }
+  @media (max-width:640px) { .chiffre { grid-template-columns:1fr; } }
+
+  section.plus { padding:64px 0 10px; }
+  h2 { font:800 clamp(30px, 4.2vw, 46px)/1.02 var(--display); letter-spacing:-.025em; margin:0 0 12px; }
+  .plus > .wrap > p { color:var(--encre-2); max-width:38em; margin:0 0 28px; }
+  .grille { display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 1fr); gap:28px; align-items:start; }
+  .grille video { width:100%; aspect-ratio:9/16; border-radius:var(--r); background:#000; }
+  .grille figure { margin:0; }
+  .grille figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
+  .carte3d { display:block; text-decoration:none; background:var(--papier); border:1px solid var(--beton); border-radius:var(--r); overflow:hidden; }
+  .carte3d img { width:100%; aspect-ratio:1100/640; object-fit:cover; }
+  .carte3d span { display:flex; justify-content:space-between; gap:12px; padding:16px 18px; font-weight:600; }
+  .carte3d:hover span { background:var(--calque); }
+  @media (max-width:760px) { .grille { grid-template-columns:1fr; } .grille video { max-width:300px; } }
+
+  section.oui { padding:64px 0 72px; }
+  .boite { background:var(--metre); border-radius:var(--r); padding:38px 34px; }
+  .boite h2 { margin-bottom:10px; }
+  .boite p { margin:0 0 24px; max-width:36em; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:15px 24px; border-radius:99px; border:2px solid var(--encre); font:600 16px/1 var(--texte); text-decoration:none; }
+  .btn { white-space:nowrap; }
+  .btn-encre { background:var(--encre); color:#fff; } .btn-encre:hover { background:var(--encre-2); }
+  .btn-ligne:hover { background:rgba(255,255,255,.35); }
+  footer { border-top:1px solid var(--beton); padding:22px 0 40px; font-size:14px; color:var(--gris); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="../../conciergeries/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1C2B39"/><path d="M22 11a8 8 0 1 0 2 6" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round"/><path d="M23 5v7h-7" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WebReset</a>
+  <span class="pour">Préparé pour <b>Avana Conciergerie</b></span>
+</div></div>
+
+<header class="intro"><div class="wrap">
+  <h1>Ce que ça donnerait sur vos annonces.</h1>
+  <p>Deux exemples sur un logement de démonstration. Je retouche les photos existantes : lumière, couleurs, désencombrement. Sans photographe, livré en 48 h, sous votre nom auprès de vos propriétaires.</p>
+  <span class="astuce"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Glissez le curseur jaune pour comparer</span>
+</div></header>
+
+<main>
+  <div class="wrap paires">
+    <figure class="paire">
+      <div class="duo" style="--p:50%;aspect-ratio:1100/803">
+        <img src="1-avant.jpg" alt="Séjour encombré, rangé et éclairé, avant" width="1100" height="803" >
+        <img class="b" src="1-apres.jpg" alt="Séjour encombré, rangé et éclairé, après" width="1100" height="803" >
+        <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
+        <span class="h" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Séjour encombré, rangé et éclairé">
+      </div>
+      <figcaption>Séjour encombré, rangé et éclairé</figcaption>
+    </figure>
+    <figure class="paire">
+      <div class="duo" style="--p:50%;aspect-ratio:1100/803">
+        <img src="2-avant.jpg" alt="Séjour sombre, remis en lumière, avant" width="1100" height="803" loading="lazy">
+        <img class="b" src="2-apres.jpg" alt="Séjour sombre, remis en lumière, après" width="1100" height="803" loading="lazy">
+        <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
+        <span class="h" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Séjour sombre, remis en lumière">
+      </div>
+      <figcaption>Séjour sombre, remis en lumière</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="chiffre">
+      <strong>+19 %</strong>
+      <p>de réservations et +21 % de revenus sur un an pour les annonces avec des photos professionnelles.</p>
+      <small>Source : Airbnb, programme Photographie professionnelle (moyennes, sans garantie de résultat).</small>
+    </div>
+  </div>
+
+  <section class="plus" id="video"><div class="wrap">
+    <h2>Aussi : visite vidéo et plan 3D.</h2>
+    <p>À partir des mêmes photos, je fais aussi des visites vidéo du logement et des plans 3D, utiles sur l'annonce, pour convaincre un propriétaire de vous confier son bien.</p>
+    <div class="grille">
+      <figure>
+        <video src="../../annonces/visite-demo.mp4" poster="../../annonces/img/visite-poster.jpg" controls playsinline preload="none"></video>
+        <figcaption>Visite vidéo verticale, logement de démonstration.</figcaption>
+      </figure>
+      <a class="carte3d" href="../../maquette/">
+        <img src="../../annonces/img/plan3d-apres.jpg" alt="Plan 3D d'un T2 de démonstration" loading="lazy">
+        <span>Plan 3D interactif, logement de démonstration <span aria-hidden="true">Ouvrir</span></span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="oui"><div class="wrap">
+    <div class="boite">
+      <h2>Ça vous intéresse ?</h2>
+      <p>Répondez simplement « oui » : je choisis un de vos logements et je vous renvoie deux photos retouchées, gratuitement.</p>
+      <div class="actions">
+        <a class="btn btn-encre" href="mailto:arthur270.parois@gmail.com?subject=Oui%20%3A%20Essai%20gratuit%20sur%20un%20de%20nos%20logements%20%28Avana%20Conciergerie%29&amp;body=Bonjour%20Arthur%2C%0A%0AOui%2C%20on%20veut%20bien%20voir%20le%20r%C3%A9sultat.%0A%0ALien%20d%27une%20annonce%20%28facultatif%29%20%3A%20%0A%0AMerci%2C">Répondre « oui » par e-mail</a>
+        <a class="btn btn-ligne" href="tel:+33622998663">Appeler : 06 22 99 86 63</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Arthur Parois, photomonteur indépendant · WebReset</span>
+  <a href="../../conciergeries/">Tarifs conciergeries</a>
+</div></footer>
+
+<script>
+  document.querySelectorAll('.duo').forEach(d => {
+    const r = d.querySelector('input');
+    const set = v => { d.style.setProperty('--p', v + '%'); r.value = v; };
+    r.addEventListener('input', () => set(r.value));
+    // à la souris, le curseur suit le pointeur sans avoir à cliquer
+    d.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const b = d.getBoundingClientRect();
+      set(Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)).toFixed(1));
+    });
+  });
+</script>
+</body>
+</html>
