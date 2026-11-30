@@ -11,7 +11,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C2B39'/%3E%3Cpath d='M22 11a8 8 0 1 0 2 6' fill='none' stroke='%23F5C518' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M23 5v7h-7' fill='none' stroke='%23F5C518' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>@font-face { font-family: "WR Serif"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "WR Serif"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "WR Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "WR Serif"; font-style: italic; font-weight: 500; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: "WR Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../assets/fonts/dm-sans-latin-wght-normal.woff2) format("woff2"); }
+</style>
 <style>
   :root {
     --encre: #1C2B39;
@@ -217,16 +222,28 @@
   .trio a.maq { display:block; text-decoration:none; color:inherit; }
   .trio a.maq:hover img { box-shadow:0 0 0 3px var(--metre); }
   @media (max-width:900px) { .trio { grid-template-columns:minmax(0,1fr); } .trio video { max-width:320px; } }
+
+  /* Charte WebReset éditoriale : marine, ivoire, or */
+  :root { --encre:#0F1E3D; --encre-2:#1B2C4F; --calque:#F5F2EC; --papier:#FBF9F5; --beton:#DCD5C8; --gris:#5B6577; --metre:#B89969; --metre-fonce:#8A6E43; --radius-l:4px; --radius-s:2px;
+          --display:"WR Serif", Georgia, serif; --texte:"WR Sans", system-ui, sans-serif; }
+  body { font-family: var(--texte); }
+  h1, h2, h3, .fiche-titre strong, .devis h3, .etape h3, .regle .col h3, .faq summary { font-weight: 500 !important; letter-spacing: -.015em !important; font-variant-numeric: lining-nums; }
+  h1 { font-weight: 500 !important; line-height: 1 !important; }
+  h2 { font-size: clamp(36px, 4.6vw, 58px) !important; line-height: 1.04 !important; }
+  .logo { font: 600 26px/1 var(--display) !important; }
+  .logo svg { display: none; }
+  .btn { border-radius: 2px !important; font-weight: 500; }
+  .btn-metre { color: var(--encre); }
+  .poste .prix, .etape::before { font-weight: 500 !important; font-variant-numeric: lining-nums; }
+  h1 .barre::after { height: .06em !important; }
+  .onglets button { border-radius: 2px !important; }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="WebReset, accueil">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1C2B39"/><path d="M22 11a8 8 0 1 0 2 6" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round"/><path d="M23 5v7h-7" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      WebReset
-    </a>
+    <a class="logo" href="#" aria-label="WebReset, accueil">Web<i style="color:var(--metre)">Reset</i></a>
     <nav aria-label="Sections">
       <a href="#etapes">Comment ça marche</a>
       <a href="#visite">Vidéo et 3D</a>

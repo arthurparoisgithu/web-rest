@@ -4,203 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>WebReset pour Tranquil at Home</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C2B39'/%3E%3Cpath d='M22 11a8 8 0 1 0 2 6' fill='none' stroke='%23F5C518' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M23 5v7h-7' fill='none' stroke='%23F5C518' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root { --encre:#1C2B39; --encre-2:#2C3E4F; --calque:#F3F5F4; --papier:#fff; --beton:#C9CFCC; --gris:#5D6B72; --metre:#F5C518; --metre-fonce:#C99A00; --r:18px;
-          --display:"Bricolage Grotesque","Arial Narrow",sans-serif; --texte:"Public Sans",system-ui,sans-serif; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--calque); color:var(--encre); font:400 17px/1.6 var(--texte); -webkit-font-smoothing:antialiased; }
-  img { max-width:100%; display:block; }
-  a { color:inherit; }
-  :focus-visible { outline:3px solid var(--metre-fonce); outline-offset:3px; }
-  .wrap { width:min(1040px, 100% - 40px); margin-inline:auto; }
-  .top { border-bottom:1px solid var(--beton); background:var(--calque); }
-  .top .wrap { display:flex; align-items:center; gap:16px; height:64px; }
-  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; font:800 21px/1 var(--display); letter-spacing:-.02em; }
-  .logo svg { width:28px; height:28px; }
-  .pour { margin-left:auto; font-size:14px; color:var(--gris); }
-  .pour b { color:var(--encre); font-weight:600; }
+<title>WebReset · Préparé pour Tranquil at Home</title>
+<meta name="description" content="Proposition WebReset">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230F1E3D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='17' fill='%23B89969'%3EW%3C/text%3E%3C/svg%3E">
 
-  header.intro { padding:52px 0 30px; }
-  h1 { font:800 clamp(38px, 6vw, 72px)/.98 var(--display); letter-spacing:-.03em; margin:0 0 18px; max-width:14em; }
-  .intro p { font-size:19px; color:var(--encre-2); max-width:38em; margin:0; }
-  .astuce { display:inline-flex; align-items:center; gap:8px; margin-top:22px; font-size:15px; font-weight:600; background:var(--papier); border:1px solid var(--beton); padding:8px 14px; border-radius:99px; }
-
-  .paires { display:grid; gap:34px; padding-bottom:20px; }
-  .paire { margin:0; }
-  .paire figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
-  .duo { position:relative; border-radius:var(--r); overflow:hidden; background:#ccc; user-select:none; touch-action:pan-y; box-shadow:0 30px 60px -32px rgba(28,43,57,.45); }
-  .duo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .duo .b { clip-path:inset(0 0 0 var(--p, 50%)); }
-  .duo .l { position:absolute; top:0; bottom:0; left:var(--p, 50%); width:4px; margin-left:-2px; background:repeating-linear-gradient(var(--encre) 0 2px, var(--metre) 2px 14px); pointer-events:none; }
-  .duo input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:ew-resize; }
-  .duo .t { position:absolute; top:14px; padding:7px 13px; border-radius:99px; font:600 14px/1 var(--texte); pointer-events:none; }
-  .duo .t.g { left:14px; background:rgba(28,43,57,.85); color:#fff; } .duo .t.d { right:14px; background:var(--metre); color:var(--encre); }
-  .duo .h { position:absolute; top:50%; left:var(--p, 50%); width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; background:var(--metre); border:3px solid var(--encre); display:grid; place-items:center; pointer-events:none; }
-  .duo input:focus-visible ~ .h { outline:3px solid #fff; outline-offset:3px; }
-
-  .chiffre { margin:46px 0 0; padding:26px 28px; background:var(--encre); color:#fff; border-radius:var(--r); display:grid; grid-template-columns:auto 1fr; gap:10px 26px; align-items:center; }
-  .chiffre strong { font:800 clamp(40px, 6vw, 58px)/1 var(--display); color:var(--metre); letter-spacing:-.03em; }
-  .chiffre p { margin:0; font-size:16px; color:#dfe5e3; }
-  .chiffre small { grid-column:1 / -1; color:#9fb0ad; font-size:13px; }
-  @media (max-width:640px) { .chiffre { grid-template-columns:1fr; } }
-
-  section.plus { padding:64px 0 10px; }
-  h2 { font:800 clamp(30px, 4.2vw, 46px)/1.02 var(--display); letter-spacing:-.025em; margin:0 0 12px; }
-  .plus > .wrap > p { color:var(--encre-2); max-width:38em; margin:0 0 28px; }
-  .grille { display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 1fr); gap:28px; align-items:start; }
-  .grille video { width:100%; aspect-ratio:9/16; border-radius:var(--r); background:#000; }
-  .grille figure { margin:0; }
-  .grille figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
-  .carte3d { display:block; text-decoration:none; background:var(--papier); border:1px solid var(--beton); border-radius:var(--r); overflow:hidden; }
-  .carte3d img { width:100%; aspect-ratio:1100/640; object-fit:cover; }
-  .carte3d span { display:flex; justify-content:space-between; gap:12px; padding:16px 18px; font-weight:600; }
-  .carte3d:hover span { background:var(--calque); }
-  @media (max-width:760px) { .grille { grid-template-columns:1fr; } .grille video { max-width:300px; } }
-
-  section.oui { padding:64px 0 72px; }
-  .boite { background:var(--metre); border-radius:var(--r); padding:38px 34px; }
-  .boite h2 { margin-bottom:10px; }
-  .boite p { margin:0 0 24px; max-width:36em; }
-  .actions { display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:15px 24px; border-radius:99px; border:2px solid var(--encre); font:600 16px/1 var(--texte); text-decoration:none; }
-  .btn { white-space:nowrap; }
-  .btn-encre { background:var(--encre); color:#fff; } .btn-encre:hover { background:var(--encre-2); }
-  .btn-ligne:hover { background:rgba(255,255,255,.35); }
-  footer { border-top:1px solid var(--beton); padding:22px 0 40px; font-size:14px; color:var(--gris); }
-  footer .wrap { display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; }
-
-  /* Galerie avant/après à onglets */
-  .galerie .onglets-g { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
-  .galerie .onglets-g button { border:1.5px solid var(--beton); background:var(--papier); border-radius:999px; padding:9px 16px; font:600 14px/1 var(--texte); color:var(--encre); cursor:pointer; }
-  .galerie .onglets-g button[aria-selected=true] { background:var(--encre); border-color:var(--encre); color:#fff; }
-  .galerie .onglets-g button:hover { border-color:var(--encre); }
-  /* Trio vidéo / plan / maquette */
-  .trio { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr) minmax(0,1.3fr); gap:22px; align-items:start; margin-top:30px; }
-  .trio figure { margin:0; }
-  .trio video { width:100%; aspect-ratio:9/16; border-radius:var(--radius-l, 18px); background:#000; display:block; }
-  .trio img { width:100%; height:auto; border-radius:var(--radius-l, 18px); display:block; background:#fff; box-shadow:0 0 0 1px rgba(28,43,57,.08); }
-  .trio figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
-  .trio figcaption strong { display:block; color:var(--encre); font-size:16px; }
-  .trio a.maq { display:block; text-decoration:none; color:inherit; }
-  .trio a.maq:hover img { box-shadow:0 0 0 3px var(--metre); }
-  @media (max-width:900px) { .trio { grid-template-columns:minmax(0,1fr); } .trio video { max-width:320px; } }
-
-  .tarifs { padding:64px 0 0; }
-  .grille-prix { width:100%; border-collapse:collapse; background:var(--papier); border-radius:var(--r); overflow:hidden; box-shadow:0 0 0 1px rgba(28,43,57,.08); }
-  .grille-prix th, .grille-prix td { padding:15px 20px; text-align:left; border-bottom:1px solid #e5e9e7; font-size:16px; }
-  .grille-prix th { font-size:13px; color:var(--gris); font-weight:600; background:#f8faf9; }
-  .grille-prix td:last-child, .grille-prix th:last-child { text-align:right; white-space:nowrap; font:800 20px/1 var(--display); }
-  .grille-prix th:last-child { font:600 13px/1 var(--texte); }
-  .grille-prix small { display:block; color:var(--gris); font-size:14px; margin-top:3px; }
-  .grille-prix tr.fort td:last-child span { background:var(--metre); padding:4px 10px; border-radius:8px; }
-  .tarifs .note { font-size:14px; color:var(--gris); margin-top:12px; }
-</style>
+<link rel="stylesheet" href="../../assets/wr.css">
 </head>
 <body>
-<div class="top"><div class="wrap">
-  <a class="logo" href="../../conciergeries/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1C2B39"/><path d="M22 11a8 8 0 1 0 2 6" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round"/><path d="M23 5v7h-7" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WebReset</a>
-  <span class="pour">Préparé pour <b>Tranquil at Home</b></span>
-</div></div>
-
-<header class="intro"><div class="wrap">
-  <h1>L&#x27;Heure Bleue, retouchée.</h1>
-  <p>Deux photos de votre annonce Airbnb L&#x27;Heure Bleue. Lumière et couleurs seulement : rien d&#x27;ajouté, rien d&#x27;enlevé.</p>
-  <span class="astuce"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Choisissez la photo, puis glissez le curseur jaune</span>
+<header class="top"><div class="wrap">
+  <a class="marque" href="../../conciergeries/">Web<i>Reset</i></a>
+  <span style="margin-left:auto;font-size:14px;color:var(--gris)">Préparé pour <strong style="color:var(--marine);font-weight:600">Tranquil at Home</strong></span>
 </div></header>
 
 <main>
+<section class="hero">
+  <span class="filigrane-n" aria-hidden="true">N°01</span>
   <div class="wrap">
-    <div class="galerie" data-paires="[{&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;1-avant.jpg&quot;, &quot;b&quot;: &quot;1-apres.jpg&quot;, &quot;w&quot;: 1196, &quot;h&quot;: 900}, {&quot;n&quot;: &quot;Salon&quot;, &quot;a&quot;: &quot;2-avant.jpg&quot;, &quot;b&quot;: &quot;2-apres.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 900}]">
+    <div>
+      <p class="sur-titre">Pour Tranquil at Home</p>
+      <h1>L'Heure Bleue,<br><em>retouchée</em>.</h1>
+      <p class="chapo">Deux photos de votre annonce Airbnb. Lumière et couleurs seulement, rien d'ajouté ni d'enlevé.</p>
+      <div class="actions"><a class="btn" href="#oui">Répondre « oui »</a><a class="lien-serif" href="#plus">la vidéo et la 3D</a></div>
+    </div>
+    <div><div class="galerie" data-paires="[{&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;1-avant.jpg&quot;, &quot;b&quot;: &quot;1-apres.jpg&quot;, &quot;w&quot;: 1196, &quot;h&quot;: 900}, {&quot;n&quot;: &quot;Salon&quot;, &quot;a&quot;: &quot;2-avant.jpg&quot;, &quot;b&quot;: &quot;2-apres.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 900}]">
         <div class="onglets-g" role="tablist" aria-label="Choisir la photo"><button type="button" role="tab" aria-selected="true">Chambre</button><button type="button" role="tab" aria-selected="false">Salon</button></div>
         <div class="duo" style="--p:50%;aspect-ratio:1196/900">
           <img src="1-avant.jpg" alt="Chambre, avant" width="1196" height="900">
           <img class="b" src="1-apres.jpg" alt="Chambre, après" width="1196" height="900">
           <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
-          <span class="h" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <span class="h" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
         </div>
-        <p class="note-s">Photos de votre annonce : lumière et couleurs seulement, rien d'ajouté ni d'enlevé.</p>
-      </div>
+        <p class="note">Photos de votre annonce. Glissez le curseur pour comparer.</p>
+      </div></div>
   </div>
+</section>
 
-  <div class="wrap">
-    <div class="chiffre">
-      <strong>+19 %</strong>
-      <p>de réservations et +21 % de revenus sur un an pour les annonces avec des photos professionnelles.</p>
-      <small>Source : Airbnb, programme Photographie professionnelle (moyennes, sans garantie de résultat).</small>
-    </div>
-  </div>
+<div class="filet-or"></div>
 
-  <section class="plus" id="video"><div class="wrap">
-    <h2>En plus des photos : la visite, le plan, la maquette.</h2>
-    <p>Voici ce que je livre sur un appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
-    <div class="trio">
+<section class="s papier"><div class="wrap">
+  <span class="numero">N°02 · Pourquoi</span>
+  <h2><em>+19 %</em> de réservations.</h2>
+  <p class="intro">Et +21 % de revenus sur un an, en moyenne, pour les annonces avec des photos professionnelles. Source : Airbnb, programme Photographie professionnelle (sans garantie de résultat).</p>
+</div></section>
+
+<section class="s marine" id="plus"><div class="wrap">
+  <span class="numero">N°03 · En plus des photos</span>
+  <h2>La visite, le plan,<br><em>la maquette</em>.</h2>
+  <p class="intro">Sur un appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
+  <div class="trio">
         <figure>
-          <video src="../../annonces/visite-demo2.mp4" poster="../../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration, séjour, cuisine et chambre"></video>
-          <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. Format vertical pour l'annonce et les réseaux.</figcaption>
+          <video src="../../annonces/visite-demo2.mp4" poster="../../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration : séjour, cuisine, chambre"></video>
+          <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. En vertical, pour l'annonce et les réseaux.</figcaption>
         </figure>
         <figure>
-          <img src="../../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées, en aperçu" width="1400" height="930" loading="lazy">
+          <img src="../../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées" width="1400" height="930" loading="lazy">
           <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
         </figure>
         <figure>
-          <a class="maq" href="../../annonces/../maquette/" target="_blank" rel="noopener"><img src="../../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
-          <figcaption><strong>Maquette 3D interactive</strong>À faire tourner et à zoomer, en lien sur l'annonce. <a href="../../annonces/../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
+          <a class="maq" href="../../maquette/" target="_blank" rel="noopener"><img src="../../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
+          <figcaption><strong>Maquette 3D interactive</strong>À faire tourner, en lien sur l'annonce. <a href="../../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
         </figure>
       </div>
-  </div></section>
+</div></section>
 
-  <section class="tarifs" id="tarifs"><div class="wrap">
-    <h2>Les tarifs.</h2>
-    <table class="grille-prix">
-      <thead><tr><th>Volume dans le mois</th><th>Prix par logement</th></tr></thead>
-      <tbody>
-        <tr><td>1 à 4 logements<small>Annonce complète : photos retouchées, cadre rangé, ordre, couverture, texte</small></td><td>79 €</td></tr>
-        <tr class="fort"><td>5 à 19 logements<small>Le cas le plus courant pour une conciergerie locale</small></td><td><span>59 €</span></td></tr>
-        <tr><td>20 logements et plus<small>Interlocuteur unique et planning de livraison</small></td><td>49 €</td></tr>
-        <tr><td>Option visite vidéo<small>Par logement</small></td><td>+ 50 €</td></tr>
-        <tr><td>Option plan 3D et maquette<small>Par logement, à partir d'un plan ou d'un croquis coté</small></td><td>+ 39 €</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Prix nets, facture mensuelle, sans engagement. Livré en marque blanche. Si un logement ne vous convient pas une fois livré, il n'est pas facturé.</p>
-  </div></section>
-
-  <section class="oui"><div class="wrap">
-    <div class="boite">
-      <h2>Ça vous intéresse ?</h2>
-      <p>Répondez simplement « oui » : je choisis un de vos logements et je vous renvoie deux photos retouchées, gratuitement.</p>
-      <div class="actions">
-        <a class="btn btn-encre" href="mailto:arthur270.parois@gmail.com?subject=Oui%20%3A%20Refaites%20la%20m%C3%AAme%20chose%20sur%20un%20autre%20de%20nos%20logements%20%28Tranquil%20at%20Home%29&amp;body=Bonjour%20Arthur%2C%0A%0AOui%2C%20on%20veut%20bien%20voir%20le%20r%C3%A9sultat.%0A%0ALien%20d%27une%20annonce%20%28facultatif%29%20%3A%20%0A%0AMerci%2C">Répondre « oui » par e-mail</a>
-        <a class="btn btn-ligne" href="tel:+33622998663">Appeler : 06 22 99 86 63</a>
+<section class="s" id="tarifs"><div class="wrap">
+  <span class="numero">N°04 · Tarifs</span>
+  <h2>Un prix par logement,<br><em>dégressif</em>.</h2>
+  <div class="tarifs">
+        <div class="ligne"><span>1 à 4 logements dans le mois<small>Photos retouchées, cadre rangé, ordre, couverture, texte</small></span><b>79 €</b></div>
+        <div class="ligne fort"><span>5 à 19 logements</span><b>59 €</b></div>
+        <div class="ligne"><span>20 logements et plus<small>Interlocuteur unique, planning de livraison</small></span><b>49 €</b></div>
+        <div class="ligne opt"><span>Visite vidéo<small>Option, par logement</small></span><b>+ 50 €</b></div>
+        <div class="ligne opt"><span>Plan 3D et maquette<small>Option, d'après un plan ou un croquis coté</small></span><b>+ 39 €</b></div>
       </div>
-    </div>
-  </div></section>
+      <p class="note" style="margin-top:18px">Prix nets, par logement. Une facture par mois, sans engagement. Un logement qui ne vous convient pas n'est pas facturé.</p>
+</div></section>
+
+<div class="filet-or"></div>
+
+<section class="s fin" id="oui"><div class="wrap">
+  <div>
+    <span class="numero">La suite</span>
+    <h2>Ça vous <em>intéresse</em> ?</h2>
+    <p class="intro">Répondez simplement « oui » : je vous en refais deux sur un autre logement, gratuitement.</p>
+  </div>
+  <div class="carte">
+    <p><strong style="color:var(--marine)">Arthur Parois, WebReset</strong><br>Photomonteur indépendant, à Carquefou.</p>
+    <a class="btn" href="mailto:arthur270.parois@gmail.com?subject=Oui%20%28Tranquil%20at%20Home%29&amp;body=Bonjour%20Arthur%2C%0A%0AOui%2C%20on%20veut%20bien%20voir%20le%20r%C3%A9sultat.%0A%0ALien%20d%27une%20annonce%20%28facultatif%29%20%3A%20%0A%0AMerci%2C">Répondre « oui » par e-mail</a>
+    <p class="contact">arthur270.parois@gmail.com · <a href="tel:+33622998663">06 22 99 86 63</a></p>
+  </div>
+</div></section>
 </main>
-
 <footer><div class="wrap">
-  <span>Arthur Parois, photomonteur indépendant · WebReset</span>
-  <a href="../../conciergeries/">Tarifs conciergeries</a>
+  <span>Arthur Parois, photomonteur indépendant · WebReset · Carquefou</span>
+  <a href="../../conciergeries/">Toute l'offre conciergeries</a>
 </div></footer>
-
 <script>
-  document.querySelectorAll('.galerie').forEach(g => {
-    const P = JSON.parse(g.dataset.paires), d = g.querySelector('.duo'), r = d.querySelector('input');
-    const [a, b] = d.querySelectorAll('img');
-    const set = v => { d.style.setProperty('--p', v + '%'); r.value = v; };
-    r.addEventListener('input', () => set(r.value));
-    d.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = d.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - k.left) / k.width * 100)).toFixed(1)); });
-    g.querySelectorAll('.onglets-g button').forEach((btn, i) => btn.addEventListener('click', () => {
-      g.querySelectorAll('.onglets-g button').forEach(x => x.setAttribute('aria-selected', x === btn));
-      const p = P[i]; a.src = p.a; b.src = p.b; a.alt = p.n + ', avant'; b.alt = p.n + ', après';
-      d.style.aspectRatio = p.w + '/' + p.h; set(50);
-    }));
-    P.forEach(p => { new Image().src = p.b; });
-  });
+document.querySelectorAll('.galerie').forEach(g => {
+  const P = JSON.parse(g.dataset.paires), d = g.querySelector('.duo'), r = d.querySelector('input');
+  const [a, b] = d.querySelectorAll('img');
+  const set = v => { d.style.setProperty('--p', v + '%'); r.value = v; };
+  r.addEventListener('input', () => set(r.value));
+  d.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = d.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - k.left) / k.width * 100)).toFixed(1)); });
+  g.querySelectorAll('.onglets-g button').forEach((btn, i) => btn.addEventListener('click', () => {
+    g.querySelectorAll('.onglets-g button').forEach(x => x.setAttribute('aria-selected', x === btn));
+    const p = P[i]; a.src = p.a; b.src = p.b; a.alt = p.n + ', avant'; b.alt = p.n + ', après';
+    d.style.aspectRatio = p.w + '/' + p.h; set(50);
+  }));
+  P.forEach(p => { new Image().src = p.b; });
+});
 </script>
 </body>
 </html>

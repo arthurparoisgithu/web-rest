@@ -6,31 +6,36 @@
 <title>Maquette 3D — appartement de démonstration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>@font-face { font-family: "WR Serif"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "WR Serif"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "WR Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "WR Serif"; font-style: italic; font-weight: 500; font-display: swap; src: url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: "WR Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../assets/fonts/dm-sans-latin-wght-normal.woff2) format("woff2"); }
+</style>
 <style>
 /* VOICE: objet à manipuler, calme et précis, comme une maquette d'architecte posée sur la table.
    IDEA: la maquette en carton blanc d'un appartement, qu'on fait tourner et qu'on visite.
    PICTURE: la maquette 3D elle-même, plein écran.
-   COLOUR and TYPE: charte WebReset (encre #1C2B39, jaune mètre #F5C518), Bricolage + Public Sans.
+   COLOUR and TYPE: charte WebReset (encre #0F1E3D, jaune mètre #B89969), Bricolage + DM Sans.
    LAYOUT: maquette plein cadre, barre d'outils en bas, titre discret en haut. */
-:root{color-scheme:light dark;--bg:light-dark(#EEF1F0,#141B21);--ink:light-dark(#1C2B39,#EEF2F4);--panel:light-dark(rgba(255,255,255,.92),rgba(26,36,45,.92));--grey:light-dark(#5D6B72,#9AA8AF)}
+:root{color-scheme:light dark;--bg:light-dark(#EEF1F0,#141B21);--ink:light-dark(#0F1E3D,#EEF2F4);--panel:light-dark(rgba(255,255,255,.92),rgba(26,36,45,.92));--grey:light-dark(#5D6B72,#9AA8AF)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "WR Sans",system-ui,sans-serif}
 #scene{position:fixed;inset:0}
 #scene canvas{display:block;width:100%;height:100%;touch-action:none}
 .titre{position:fixed;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;pointer-events:none}
 .titre .carte{background:var(--panel);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5);pointer-events:auto}
-.titre h1{margin:0;font:800 19px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.titre h1{margin:0;font:800 19px/1.1 "WR Serif",sans-serif;letter-spacing:-.02em}
 .titre p{margin:2px 0 0;color:var(--grey);font-size:13px}
 .logo{width:30px;height:30px;flex:none}
 .outils{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(640px,calc(100% - 24px));background:var(--panel);border-radius:18px;padding:8px;box-shadow:0 14px 34px -18px rgba(0,0,0,.55)}
-.outils button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--ink);font:600 15px/1 "Public Sans",sans-serif;cursor:pointer}
-.outils button[aria-pressed=true]{background:#1C2B39;color:#fff}
-.outils button.jaune{background:#F5C518;color:#1C2B39}
-.outils button:focus-visible{outline:3px solid #F5C518;outline-offset:2px}
-.etiq{position:fixed;top:0;left:0;transform:translate(-50%,-50%);background:#fff;color:#1C2B39;border-radius:8px;padding:4px 8px;font:600 12px/1.2 "Public Sans",sans-serif;text-align:center;box-shadow:0 4px 12px -6px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
+.outils button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--ink);font:600 15px/1 "WR Sans",sans-serif;cursor:pointer}
+.outils button[aria-pressed=true]{background:#0F1E3D;color:#fff}
+.outils button.jaune{background:#B89969;color:#0F1E3D}
+.outils button:focus-visible{outline:3px solid #B89969;outline-offset:2px}
+.etiq{position:fixed;top:0;left:0;transform:translate(-50%,-50%);background:#fff;color:#0F1E3D;border-radius:8px;padding:4px 8px;font:600 12px/1.2 "WR Sans",sans-serif;text-align:center;box-shadow:0 4px 12px -6px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
 .etiq small{display:block;font-weight:400;color:#5D6B72}
 .aide{position:fixed;right:14px;bottom:88px;max-width:240px;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--grey)}
 @media(max-width:600px){.aide{display:none}.titre h1{font-size:16px}}
@@ -39,7 +44,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-u
 <body>
 <div id="scene" aria-label="Maquette 3D de l'appartement, à faire tourner"></div>
 <div class="titre"><div class="carte" style="display:flex;gap:10px;align-items:center">
-  <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1C2B39"/><path d="M22 11a8 8 0 1 0 2 6" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round"/><path d="M23 5v7h-7" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1E3D"/><path d="M22 11a8 8 0 1 0 2 6" fill="none" stroke="#B89969" stroke-width="3" stroke-linecap="round"/><path d="M23 5v7h-7" fill="none" stroke="#B89969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div><h1>T2 de démonstration · 55 m²</h1><p>Appartement imaginaire, dessiné pour montrer le rendu. Aucun logement réel.</p></div>
 </div></div>
 <div id="etiquettes"></div>
