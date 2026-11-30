@@ -385,7 +385,7 @@
 
 <script>
   /* Coordonnées : à remplir. Tant qu'elles sont vides, le bouton affiche un message d'attente. */
-  const CONTACT = { email: "" };
+  const CONTACT = { email: "arthur270.parois@gmail.com", tel: "06 22 99 86 63" };
   {
     const d = document.querySelector('.duo'), r = d.querySelector('input');
     r.addEventListener('input', () => d.style.setProperty('--p', r.value + '%'));
@@ -393,7 +393,7 @@
     if (CONTACT.email) {
       b.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Essai gratuit pour un de nos logements')
         + '&body=' + encodeURIComponent('Bonjour,\n\nVoici le lien de l\'annonce à tester : \n\nNombre de logements gérés : \nVille : \n\nMerci,');
-      aide.textContent = CONTACT.email;
+      aide.innerHTML = CONTACT.email + ' · <a href="tel:+33622998663">' + CONTACT.tel + '</a>';
     } else {
       b.addEventListener('click', e => { e.preventDefault(); aide.textContent = "L'adresse de contact arrive très vite sur cette page. En attendant, répondez simplement à l'e-mail que vous avez reçu."; });
     }
