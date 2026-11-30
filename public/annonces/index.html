@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#F5F2EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230F1E3D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='17' fill='%23B89969'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/wr.css?v=6">
-<script src="../assets/wr.js?v=6" defer></script>
+<link rel="stylesheet" href="../assets/wr.css?v=7">
+<script src="../assets/wr.js?v=7" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -176,7 +176,7 @@
     <h2><span class="l" style="--i:0"><span>Envoyez vos photos,</span></span><span class="l" style="--i:1"><span>on vous montre <em>le résultat</em>.</span></span></h2>
     <p class="intro">Un aperçu offert sur l'une de vos photos, sans engagement. Réponse dans la journée.</p>
     <div class="contact-2">
-      <div class="canaux"><a href="mailto:arthur270.parois@gmail.com?subject=Photos%20de%20mon%20annonce"><small>Par e-mail, photos en pièce jointe</small><span>arthur270.parois@gmail.com</span></a><a href="tel:+33622998663"><small>Par téléphone</small><span>06 22 99 86 63</span></a></div>
+      <div class="canaux"><a href="mailto:arthur.parois.contact@gmail.com?subject=Photos%20de%20mon%20annonce"><small>Par e-mail, photos en pièce jointe</small><span>arthur.parois.contact@gmail.com</span></a><a href="tel:+33622998663"><small>Par téléphone</small><span>06 22 99 86 63</span></a></div>
       <form class="f" id="formulaire" novalidate>
         <label>Votre prénom<input name="prenom" autocomplete="given-name" required></label>
         <label>Ce que vous voulez
@@ -202,7 +202,7 @@ document.getElementById("formulaire").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const corps = `Bonjour,\n\nJe m'appelle ${f.get("prenom") || ""}.\nCe que je veux : ${f.get("offre")}\nMon annonce : ${f.get("annonce") || "pas encore en ligne"}\n\n${f.get("message") || ""}\n\n(Photos en pièce jointe)`;
-  location.href = "mailto:arthur270.parois@gmail.com?subject=" + encodeURIComponent("Photos de mon annonce") + "&body=" + encodeURIComponent(corps);
+  location.href = "mailto:arthur.parois.contact@gmail.com?subject=" + encodeURIComponent("Photos de mon annonce") + "&body=" + encodeURIComponent(corps);
 });
 </script>
 <footer><div class="wrap">
