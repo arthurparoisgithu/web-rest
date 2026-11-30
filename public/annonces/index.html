@@ -157,6 +157,16 @@
   .pros ul { padding-left: 20px; margin: 0 0 28px; }
   .pros li { margin: 8px 0; }
   @media (max-width: 900px) { .pros .wrap { grid-template-columns: 1fr; } }
+  .duo-visite { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 44px; align-items: start; }
+  .duo-visite figure { margin: 0; }
+  .duo-visite video { width: 100%; border-radius: var(--radius-l); background: #000; aspect-ratio: 9/16; }
+  .duo-visite figcaption { font-size: 15px; color: var(--gris); margin-top: 12px; }
+  .carte-maquette { display: block; text-decoration: none; color: inherit; background: var(--papier); border-radius: var(--radius-l); overflow: hidden; box-shadow: 0 0 0 1px rgba(28,43,57,.08); }
+  .carte-maquette img { width: 100%; display: block; }
+  .carte-maquette span { display: block; padding: 18px 22px; font-weight: 600; }
+  .carte-maquette small { display: block; font-weight: 400; color: var(--gris); margin-top: 4px; }
+  .carte-maquette:hover { box-shadow: 0 0 0 2px var(--metre); }
+  @media (max-width: 860px) { .duo-visite { grid-template-columns: minmax(0, 1fr); gap: 28px; } .duo-visite video { max-width: 300px; } }
   .moi .wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 44px; align-items: start; }
   .moi img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--metre); }
   .moi p { max-width: 40em; margin: 0 0 14px; color: var(--encre-2); font-size: 18px; }
@@ -206,6 +216,7 @@
       <a href="#etapes">Comment ça marche</a>
       <a href="#regle">Notre règle</a>
       <a href="#pros">Hôtes et agences</a>
+      <a href="#visite">Visite 3D</a>
       <a href="#qui">Qui je suis</a>
       <a href="#questions">Questions</a>
     </nav>
@@ -231,8 +242,8 @@
 
       <div class="fiche" id="demo">
         <div class="comparateur" id="comparateur" style="--pos:50%">
-          <img id="img-avant" src="img/salon-avant.jpg" alt="Photo d'origine : salon sombre et encombré" width="1400" height="1050">
-          <img id="img-apres" class="apres" src="img/salon-apres.jpg" alt="Photo retouchée : même salon, rangé et bien éclairé" width="1400" height="1050">
+          <img id="img-avant" src="img/encombre-avant.jpg" alt="Photo d'origine : salon sombre, rideaux fermés, séchoir à linge et câbles au sol" width="1100" height="803">
+          <img id="img-apres" class="apres" src="img/encombre-apres.jpg" alt="Photo retouchée : même salon rangé, rideaux ouverts" width="1100" height="803">
           <span class="ligne" aria-hidden="true"></span>
           <span class="etiquette g">Avant</span>
           <span class="etiquette d">Après</span>
@@ -248,8 +259,8 @@
             <button role="tab" aria-selected="false" data-ex="3">Plan 3D</button>
           </div>
           <div class="fiche-titre"><strong id="ex-titre">Salon rangé, lumière corrigée</strong><span id="ex-prix">compris dans l'Essentiel</span></div>
-          <p class="fiche-note" id="ex-note">Désencombré et éclairé, sans rien changer au logement.</p>
-          <p class="fiche-note">Exemples de démonstration : photos d'origine créées pour l'exemple, retouchées avec nos outils.</p>
+          <p class="fiche-note" id="ex-note">Même pièce, mêmes meubles : on range, on ouvre les rideaux, on corrige la lumière.</p>
+          <p class="fiche-note">Démonstration sur un appartement imaginaire, créé de A à Z pour montrer le rendu : aucun logement réel, aucune photo de client.</p>
         </div>
       </div>
     </div>
@@ -289,6 +300,26 @@
     </div>
   </section>
 
+  <section class="visite" id="visite">
+    <div class="wrap">
+      <h2>La visite vidéo et la maquette 3D</h2>
+      <p class="intro">À partir des mêmes photos, on peut aller plus loin qu'une image fixe. Voici ce que ça donne sur l'appartement de démonstration.</p>
+      <div class="duo-visite">
+        <figure>
+          <video src="visite-demo.mp4" poster="img/visite-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Visite vidéo de démonstration"></video>
+          <figcaption>Visite vidéo verticale, prête pour l'annonce, Instagram ou Facebook. Comprise dans la formule Premium.</figcaption>
+        </figure>
+        <div>
+          <a class="carte-maquette" href="../maquette/" target="_blank" rel="noopener">
+            <img src="img/plan3d-apres.jpg" alt="Maquette 3D du logement, pièces nommées et mesurées" width="1100" height="640" loading="lazy">
+            <span>Ouvrir la maquette 3D<small>À faire tourner, avec une visite guidée. S'ouvre dans un nouvel onglet.</small></span>
+          </a>
+          <p class="fiche-note" style="margin-top:14px">La maquette se construit à partir de votre plan ou d'un croquis coté. Les meubles sont schématiques : elle sert à comprendre la circulation entre les pièces, pas à décorer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="regle" id="regle">
     <div class="wrap">
       <h2>On améliore la photo, jamais le logement</h2>
@@ -316,7 +347,7 @@
         </ul>
         <a class="btn btn-metre" href="#contact">Demander un exemple sur un de mes logements</a>
       </div>
-      <img src="img/chambre-apres.jpg" alt="Chambre vide présentée meublée dans un style japonisant" width="1400" height="1050">
+      <img src="img/encombre-apres.jpg" alt="Salon de location saisonnière, rangé et éclairé" width="1100" height="803">
     </div>
   </section>
 
@@ -392,10 +423,10 @@
   const CONTACT = { email: "", whatsapp: "" }; // whatsapp au format international sans + : 336XXXXXXXX
 
   const exemples = [
-    { avant: "img/salon-avant.jpg", apres: "img/salon-apres.jpg", altA: "Photo d'origine : salon sombre et encombré", altB: "Photo retouchée : même salon, rangé et bien éclairé", titre: "Salon rangé, lumière corrigée", prix: "compris dans l'Essentiel", note: "Désencombré et éclairé, sans rien changer au logement." },
-    { avant: "img/chambre-avant.jpg", apres: "img/chambre-apres.jpg", altA: "Chambre vide", altB: "Même chambre meublée virtuellement", titre: "Chambre vide, présentée meublée", prix: "15 € la pièce", note: "Style japonisant. Mention « visuel non contractuel » fournie." },
-    { avant: "img/renov-avant.jpg", apres: "img/renov-apres.jpg", altA: "Pièce datée à rénover, papier peint à fleurs", altB: "Même pièce montrée après rénovation", titre: "Pièce à rénover, projetée refaite", prix: "19 € la pièce", note: "Une idée de ce que peut devenir la pièce, pas un devis de travaux." },
-    { avant: "img/plan-avant.jpg", apres: "img/plan-apres.jpg", altA: "Plan 2D d'un T2", altB: "Le même plan en 3D meublé", titre: "Plan 2D, rendu en 3D", prix: "39 €", note: "Murs, portes et fenêtres à leur place, surfaces du plan.", contenir: true }
+    { avant: "img/encombre-avant.jpg", apres: "img/encombre-apres.jpg", altA: "Photo d'origine : salon sombre, rideaux fermés, séchoir à linge et câbles au sol", altB: "Même salon rangé, rideaux ouverts, lumière corrigée", titre: "Salon rangé, lumière corrigée", prix: "compris dans l'Essentiel", note: "Même pièce, mêmes meubles : on range, on ouvre les rideaux, on corrige la lumière." },
+    { avant: "img/sejour-avant.jpg", apres: "img/sejour-apres.jpg", altA: "Séjour vide avec cheminée", altB: "Même séjour meublé virtuellement", titre: "Pièce vide, présentée meublée", prix: "15 € la pièce", note: "Cheminée, parquet et fenêtre inchangés. Mention « visuel non contractuel » fournie." },
+    { avant: "img/cuisine-avant.jpg", apres: "img/cuisine-apres.jpg", altA: "Cuisine datée des années 80", altB: "Même cuisine projetée après rénovation", titre: "Cuisine datée, projetée refaite", prix: "19 € la pièce", note: "Une idée de ce que peut devenir la pièce, pas un devis de travaux." },
+    { avant: "img/plan3d-avant.jpg", apres: "img/plan3d-apres.jpg", altA: "Maquette 3D murs entiers", altB: "Maquette 3D en coupe, pièces nommées et mesurées", titre: "Le logement en maquette 3D", prix: "39 €", note: "Murs, portes et fenêtres à leur place, surface de chaque pièce.", contenir: true }
   ];
 
   const comp = document.getElementById("comparateur");

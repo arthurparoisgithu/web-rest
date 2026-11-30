@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 3D — appartement de démonstration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: objet à manipuler, calme et précis, comme une maquette d'architecte posée sur la table.
+   IDEA: la maquette en carton blanc d'un appartement, qu'on fait tourner et qu'on visite.
+   PICTURE: la maquette 3D elle-même, plein écran.
+   COLOUR and TYPE: charte WebReset (encre #1C2B39, jaune mètre #F5C518), Bricolage + Public Sans.
+   LAYOUT: maquette plein cadre, barre d'outils en bas, titre discret en haut. */
+:root{color-scheme:light dark;--bg:light-dark(#EEF1F0,#141B21);--ink:light-dark(#1C2B39,#EEF2F4);--panel:light-dark(rgba(255,255,255,.92),rgba(26,36,45,.92));--grey:light-dark(#5D6B72,#9AA8AF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,sans-serif}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+.titre{position:fixed;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;pointer-events:none}
+.titre .carte{background:var(--panel);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5);pointer-events:auto}
+.titre h1{margin:0;font:800 19px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.titre p{margin:2px 0 0;color:var(--grey);font-size:13px}
+.logo{width:30px;height:30px;flex:none}
+.outils{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(640px,calc(100% - 24px));background:var(--panel);border-radius:18px;padding:8px;box-shadow:0 14px 34px -18px rgba(0,0,0,.55)}
+.outils button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--ink);font:600 15px/1 "Public Sans",sans-serif;cursor:pointer}
+.outils button[aria-pressed=true]{background:#1C2B39;color:#fff}
+.outils button.jaune{background:#F5C518;color:#1C2B39}
+.outils button:focus-visible{outline:3px solid #F5C518;outline-offset:2px}
+.etiq{position:fixed;top:0;left:0;transform:translate(-50%,-50%);background:#fff;color:#1C2B39;border-radius:8px;padding:4px 8px;font:600 12px/1.2 "Public Sans",sans-serif;text-align:center;box-shadow:0 4px 12px -6px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
+.etiq small{display:block;font-weight:400;color:#5D6B72}
+.aide{position:fixed;right:14px;bottom:88px;max-width:240px;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--grey)}
+@media(max-width:600px){.aide{display:none}.titre h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="scene" aria-label="Maquette 3D de l'appartement, à faire tourner"></div>
+<div class="titre"><div class="carte" style="display:flex;gap:10px;align-items:center">
+  <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1C2B39"/><path d="M22 11a8 8 0 1 0 2 6" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round"/><path d="M23 5v7h-7" fill="none" stroke="#F5C518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>T2 de démonstration · 55 m²</h1><p>Appartement imaginaire, dessiné pour montrer le rendu. Aucun logement réel.</p></div>
+</div></div>
+<div id="etiquettes"></div>
+<p class="aide">Faites glisser pour tourner, pincez ou molette pour zoomer.</p>
+<div class="outils" role="toolbar" aria-label="Vues">
+  <button id="b-ens" aria-pressed="true">Vue d'ensemble</button>
+  <button id="b-murs" aria-pressed="false">Murs entiers</button>
+  <button id="b-visite" class="jaune">Lancer la visite</button>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+{
+// ---- Plan (mètres) : T2 de démonstration, immeuble ancien ----
+const OUT = 0.25, IN = 0.10, H_FULL = 2.75, H_CUT = 1.2;
+const W = [
+  [0,0,9.2,0,OUT,[[0.9,2.1,'f'],[2.7,3.9,'f'],[6.5,7.7,'f']]],
+  [9.2,0,9.2,6.0,OUT,[[4.2,5.2,'w']]],
+  [9.2,6.0,0,6.0,OUT,[[4.0,4.9]]],
+  [0,6.0,0,0,OUT,[]],
+  [4.0,0,4.0,6.0,IN,[[3.3,4.1]]],
+  [5.6,0,5.6,6.0,IN,[[1.2,2.0],[4.3,5.1]]],
+  [4.0,2.4,5.6,2.4,IN,[[0.4,1.1]]],
+  [5.6,3.5,9.2,3.5,IN,[]],
+];
+const DOORS = [[4.0,3.4,3.2,3.4],[5.6,1.3,6.4,1.3],[5.6,4.4,6.4,4.4],[4.5,2.4,4.5,3.2]];
+const BOIS = 0xC49A6C, CARREAU = 0xD8D4CC, BOIS2 = 0xB98A5E;
+const ROOMS = [
+  {n:'Séjour', a:'24 m²', p:[[0,0],[4.0,0],[4.0,6.0],[0,6.0]], c:BOIS, l:[2.0,2.6]},
+  {n:'Chambre', a:'12,6 m²', p:[[5.6,0],[9.2,0],[9.2,3.5],[5.6,3.5]], c:BOIS, l:[7.4,1.7]},
+  {n:'Cuisine', a:'9 m²', p:[[5.6,3.5],[9.2,3.5],[9.2,6.0],[5.6,6.0]], c:CARREAU, l:[7.4,4.9]},
+  {n:'Salle d\'eau', a:'3,8 m²', p:[[4.0,0],[5.6,0],[5.6,2.4],[4.0,2.4]], c:CARREAU, l:[4.8,1.2]},
+  {n:'Entrée', a:'5,6 m²', p:[[4.0,2.4],[5.6,2.4],[5.6,6.0],[4.0,6.0]], c:BOIS2, l:[4.8,4.6]},
+];
+// mobilier simple : [x0,y0,x1,y1,hauteur,couleur]
+const MEUBLES = [
+  [0.25,0.3,0.55,1.9,1.1,0xEFECE6],[0.1,0.9,0.25,1.3,0.9,0xEFECE6],
+  [0.45,2.4,2.55,3.3,0.78,0xE3DACB],[0.5,3.6,1.9,4.5,0.38,0x9C6B43],
+  [3.5,0.45,3.85,2.6,1.75,0xF2EEE7],
+  [3.45,4.3,3.85,5.5,0.8,0x9C6B43],
+  [6.0,0.35,8.2,2.35,0.52,0xEDE7DD],[6.0,0.2,8.2,0.35,1.0,0x9C6B43],
+  [8.5,0.4,8.95,0.95,0.5,0xB98A5E],
+  [5.85,3.75,8.95,4.4,0.9,0xF2F2F0],[7.2,3.85,7.9,4.3,0.92,0x9AA3A8],
+  [4.15,0.25,4.8,1.05,0.55,0xFFFFFF],[5.05,0.3,5.5,0.75,0.85,0xFFFFFF],
+  [4.15,1.85,4.65,2.3,0.42,0xFFFFFF],
+  [4.2,5.1,5.45,5.45,1.9,0xF2EEE7],
+];
+const TABLES = [[7.1,5.1,0.6,0.74]];
+
+// ---- Scène ----
+const host = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+scene.background = new THREE.Color(dark ? 0x141B21 : 0xEEF1F0);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 200);
+const CX = 4.6, CZ = 3.0;
+const P = (x, y) => [x - CX, y - CZ];
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xC9C2B8, 1.1));
+const sun = new THREE.DirectionalLight(0xFFF4E0, 1.6);
+sun.position.set(-8, 14, -6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-9, right:9, top:9, bottom:-9, near:1, far:40});
+scene.add(sun);
+const lampe = new THREE.PointLight(0xFFF1DC, 0, 9, 1.2); scene.add(lampe);
+const ciel = scene.children.find(o => o.isHemisphereLight);
+
+const socle = new THREE.Mesh(new THREE.BoxGeometry(14, 0.3, 13), new THREE.MeshStandardMaterial({color: dark ? 0x1E2830 : 0xFFFFFF, roughness: 1}));
+socle.position.set(0, -0.17, 0); socle.receiveShadow = true; scene.add(socle);
+
+for (const r of ROOMS) {
+  const s = new THREE.Shape(r.p.map(([x, y]) => new THREE.Vector2(...P(x, y))));
+  const g = new THREE.ShapeGeometry(s); g.rotateX(Math.PI / 2);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: r.c, roughness: .85, side: THREE.DoubleSide}));
+  m.position.y = 0.002; m.receiveShadow = true; scene.add(m);
+}
+
+const murMat = new THREE.MeshStandardMaterial({color: 0xF6F4EF, roughness: .95});
+const capMat = new THREE.MeshStandardMaterial({color: 0xFFFFFF, roughness: 1});
+const verre = new THREE.MeshStandardMaterial({color: 0x9CC6DE, transparent: true, opacity: .45, roughness: .1});
+const murs = [];
+function bloc(x1, y1, x2, y2, t, h, y0, mat) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 0.01) return;
+  const geo = new THREE.BoxGeometry(L, h, t);
+  const m = new THREE.Mesh(geo, mat);
+  const [cx, cz] = P((x1 + x2) / 2, (y1 + y2) / 2);
+  m.position.set(cx, y0 + h / 2, cz);
+  m.rotation.y = -Math.atan2(y2 - y1, x2 - x1);
+  m.castShadow = m.receiveShadow = true; scene.add(m); return m;
+}
+for (const [x1, y1, x2, y2, t, gaps] of W) {
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+  let cur = 0;
+  const segs = [];
+  for (const [a, b, k] of [...gaps].sort((p, q) => p[0] - q[0])) {
+    segs.push([cur, a]);
+    if (k) {   // fenêtre : allège + vitrage + linteau
+      const sill = k === 'f' ? 0 : 0.9;
+      const A = [x1 + ux * a, y1 + uy * a], B = [x1 + ux * b, y1 + uy * b];
+      if (sill) murs.push({m: bloc(...A, ...B, t, sill, 0, murMat), h: sill, y0: 0, fixed: true});
+      murs.push({m: bloc(...A, ...B, 0.04, 2.15 - sill, sill, verre), h: 2.15 - sill, y0: sill, glass: true});
+      murs.push({m: bloc(...A, ...B, t, H_FULL - 2.15, 2.15, murMat), h: H_FULL - 2.15, y0: 2.15, lintel: true});
+    }
+    cur = b;
+  }
+  segs.push([cur, L]);
+  for (const [a, b] of segs) {
+    if (b - a < 0.01) continue;
+    const ea = a === 0 ? -t / 2 : 0, eb = b === L ? t / 2 : 0;
+    const A = [x1 + ux * (a + ea), y1 + uy * (a + ea)], B = [x1 + ux * (b + eb), y1 + uy * (b + eb)];
+    murs.push({m: bloc(...A, ...B, t, H_FULL, 0, murMat), h: H_FULL, y0: 0});
+  }
+}
+const porteMat = new THREE.MeshStandardMaterial({color: 0xFFFFFF, roughness: .6});
+for (const [hx, hy, ex, ey] of DOORS) murs.push({m: bloc(hx, hy, ex, ey, 0.04, 2.04, 0, porteMat), h: 2.04, y0: 0, door: true});
+for (const [x0, y0, x1, y1, h, c] of MEUBLES) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, y1 - y0), new THREE.MeshStandardMaterial({color: c, roughness: .8}));
+  const [cx, cz] = P((x0 + x1) / 2, (y0 + y1) / 2); m.position.set(cx, h / 2, cz);
+  m.castShadow = m.receiveShadow = true; scene.add(m);
+}
+for (const [x, y, r, h] of TABLES) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.05, 40), new THREE.MeshStandardMaterial({color: 0x9C6B43}));
+  const [cx, cz] = P(x, y); m.position.set(cx, h, cz); m.castShadow = true; scene.add(m);
+  const pied = new THREE.Mesh(new THREE.CylinderGeometry(.06, .1, h, 12), new THREE.MeshStandardMaterial({color: 0x9C6B43}));
+  pied.position.set(cx, h / 2, cz); scene.add(pied);
+}
+
+// Hauteur des murs : coupe basse (maquette) ou murs entiers
+let entiers = false;
+function hauteurMurs() {
+  for (const w of murs) {
+    if (!w.m) continue;
+    if (w.door) { const hh = entiers ? w.h : H_CUT; w.m.scale.y = hh / w.h; w.m.position.y = hh / 2; continue; }
+    if (w.lintel || w.glass) { w.m.visible = !!(entiers || w.glass); if (w.glass) { const hh = entiers ? w.h : Math.max(0.01, H_CUT - w.y0); w.m.scale.y = hh / w.h; w.m.position.y = w.y0 + hh / 2; } continue; }
+    if (w.fixed) continue;
+    const hh = entiers ? w.h : H_CUT;
+    w.m.scale.y = hh / w.h; w.m.position.y = w.y0 + hh / 2;
+  }
+}
+hauteurMurs();
+
+// Étiquettes HTML
+const etq = document.getElementById('etiquettes');
+const labels = ROOMS.filter(r => r.l).map(r => {
+  const d = document.createElement('div'); d.className = 'etiq';
+  d.textContent = r.n; if (r.a) { const s = document.createElement('small'); s.textContent = r.a; d.appendChild(s); }
+  etq.appendChild(d);
+  const [x, z] = P(...r.l); return {d, v: new THREE.Vector3(x, 1.3, z)};
+});
+
+// Contrôles
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 3; controls.maxDistance = 30;
+const VUE = {pos: new THREE.Vector3(-6.5, 10.5, 9.5), tgt: new THREE.Vector3(0, 0, 0)};
+camera.position.copy(VUE.pos); controls.target.copy(VUE.tgt);
+
+function taille() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w < 600 ? 58 : 42; camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(taille); ro.observe(host); taille();
+
+// Visite à hauteur d'œil
+const K = (px, py, tx, ty, th = 1.3) => ({p: new THREE.Vector3(P(px,py)[0], 1.6, P(px,py)[1]), t: new THREE.Vector3(P(tx,ty)[0], th, P(tx,ty)[1])});
+const VISITE = [K(4.8,5.4,4.8,2.4), K(4.75,4.2,1.0,3.5), K(2.4,4.6,1.4,0.6), K(1.2,1.6,3.6,1.2), K(4.7,3.0,7.4,1.4), K(6.6,2.6,8.6,0.6), K(5.0,4.6,8.0,4.4)];
+let visite = null, reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bVis = document.getElementById('b-visite'), bEns = document.getElementById('b-ens'), bMurs = document.getElementById('b-murs');
+function lancer() {
+  entiers = true; hauteurMurs(); bMurs.setAttribute('aria-pressed', 'true'); lampe.intensity = 6; ciel.intensity = 1.9;
+  visite = {i: 0, t0: performance.now(), from: {p: camera.position.clone(), t: controls.target.clone()}};
+  controls.enabled = false; bVis.textContent = 'Arrêter la visite';
+}
+function arreter(retour = true) {
+  visite = null; controls.enabled = true; bVis.textContent = 'Lancer la visite'; lampe.intensity = 0; ciel.intensity = 1.1;
+  if (retour) { entiers = false; hauteurMurs(); bMurs.setAttribute('aria-pressed', 'false'); camera.position.copy(VUE.pos); controls.target.copy(VUE.tgt); }
+}
+bVis.addEventListener('click', () => visite ? arreter() : lancer());
+bEns.addEventListener('click', () => { arreter(); bEns.setAttribute('aria-pressed', 'true'); });
+bMurs.addEventListener('click', () => { entiers = !entiers; hauteurMurs(); bMurs.setAttribute('aria-pressed', String(entiers)); });
+
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const v = new THREE.Vector3();
+function boucle(now) {
+  if (visite) {
+    const dur = reduit ? 10 : 2600, hold = reduit ? 0 : 900;
+    const k = VISITE[visite.i];
+    const t = Math.min(1, (now - visite.t0) / dur), e = ease(t);
+    camera.position.lerpVectors(visite.from.p, k.p, e);
+    controls.target.lerpVectors(visite.from.t, k.t, e);
+    if (now - visite.t0 > dur + hold) {
+      visite.i++;
+      if (visite.i >= VISITE.length) arreter();
+      else visite = {i: visite.i, t0: now, from: {p: k.p.clone(), t: k.t.clone()}};
+    }
+    camera.lookAt(controls.target); lampe.position.copy(camera.position);
+  } else controls.update();
+  renderer.render(scene, camera);
+  const w = host.clientWidth, h = host.clientHeight;
+  for (const L of labels) {
+    v.copy(L.v).project(camera);
+    const vis = v.z < 1 && !visite && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+    L.d.style.display = vis ? 'block' : 'none';
+    if (vis) L.d.style.transform = `translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px) translate(-50%,-50%)`;
+  }
+  requestAnimationFrame(boucle);
+}
+requestAnimationFrame(boucle);
+}
+</script>
+</body>
+</html>
