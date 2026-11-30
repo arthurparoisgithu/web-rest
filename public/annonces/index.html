@@ -201,6 +201,22 @@
 
   footer { padding: 40px 0 56px; font-size: 15px; color: var(--gris); }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+  /* Galerie avant/après à onglets */
+  .galerie .onglets-g { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .galerie .onglets-g button { border:1.5px solid var(--beton); background:var(--papier); border-radius:999px; padding:9px 16px; font:600 14px/1 var(--texte); color:var(--encre); cursor:pointer; }
+  .galerie .onglets-g button[aria-selected=true] { background:var(--encre); border-color:var(--encre); color:#fff; }
+  .galerie .onglets-g button:hover { border-color:var(--encre); }
+  /* Trio vidéo / plan / maquette */
+  .trio { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr) minmax(0,1.3fr); gap:22px; align-items:start; margin-top:30px; }
+  .trio figure { margin:0; }
+  .trio video { width:100%; aspect-ratio:9/16; border-radius:var(--radius-l, 18px); background:#000; display:block; }
+  .trio img { width:100%; height:auto; border-radius:var(--radius-l, 18px); display:block; background:#fff; box-shadow:0 0 0 1px rgba(28,43,57,.08); }
+  .trio figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
+  .trio figcaption strong { display:block; color:var(--encre); font-size:16px; }
+  .trio a.maq { display:block; text-decoration:none; color:inherit; }
+  .trio a.maq:hover img { box-shadow:0 0 0 3px var(--metre); }
+  @media (max-width:900px) { .trio { grid-template-columns:minmax(0,1fr); } .trio video { max-width:320px; } }
 </style>
 </head>
 <body>
@@ -212,13 +228,13 @@
       WebReset
     </a>
     <nav aria-label="Sections">
-      <a href="#tarifs">Tarifs</a>
       <a href="#etapes">Comment ça marche</a>
+      <a href="#visite">Vidéo et 3D</a>
       <a href="#regle">Notre règle</a>
       <a href="#pros">Hôtes et agences</a>
-      <a href="#visite">Visite 3D</a>
       <a href="#qui">Qui je suis</a>
       <a href="#questions">Questions</a>
+      <a href="#tarifs">Tarifs</a>
     </nav>
     <a class="btn btn-metre" href="#contact">Envoyer mes photos</a>
   </div>
@@ -241,52 +257,32 @@
       </div>
 
       <div class="fiche" id="demo">
+          <div class="onglets" role="tablist" aria-label="Exemples" style="padding:14px 14px 0">
+            <button role="tab" aria-selected="true" data-ex="0">Séjour</button>
+            <button role="tab" aria-selected="false" data-ex="1">Cuisine</button>
+            <button role="tab" aria-selected="false" data-ex="2">Chambre</button>
+            <button role="tab" aria-selected="false" data-ex="3">Pièce vide meublée</button>
+            <button role="tab" aria-selected="false" data-ex="4">Après travaux</button>
+          </div>
         <div class="comparateur" id="comparateur" style="--pos:50%">
-          <img id="img-avant" src="img/encombre-avant.jpg" alt="Photo d'origine : salon sombre, rideaux fermés, séchoir à linge et câbles au sol" width="1100" height="803">
-          <img id="img-apres" class="apres" src="img/encombre-apres.jpg" alt="Photo retouchée : même salon rangé, rideaux ouverts" width="1100" height="803">
+          <img id="img-avant" src="img/d2-sejour-avant.jpg" alt="Photo d'origine : séjour sombre, quelques objets qui traînent" width="1134" height="864">
+          <img id="img-apres" class="apres" src="img/d2-sejour-apres.jpg" alt="Même séjour, lumière corrigée, objets qui traînent retirés" width="1134" height="864">
           <span class="ligne" aria-hidden="true"></span>
           <span class="etiquette g">Avant</span>
           <span class="etiquette d">Après</span>
           <input type="range" min="0" max="100" value="50" step="1" id="curseur" aria-label="Faire glisser pour comparer avant et après">
           <span class="poignee" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          <span class="compteur" id="compteur">1 / 4</span>
+          <span class="compteur" id="compteur">1 / 5</span>
         </div>
         <div class="fiche-corps">
-          <div class="onglets" role="tablist" aria-label="Exemples">
-            <button role="tab" aria-selected="true" data-ex="0">Retouche</button>
-            <button role="tab" aria-selected="false" data-ex="1">Pièce meublée</button>
-            <button role="tab" aria-selected="false" data-ex="2">Après travaux</button>
-            <button role="tab" aria-selected="false" data-ex="3">Plan 3D</button>
-          </div>
-          <div class="fiche-titre"><strong id="ex-titre">Salon rangé, lumière corrigée</strong><span id="ex-prix">compris dans l'Essentiel</span></div>
-          <p class="fiche-note" id="ex-note">Même pièce, mêmes meubles : on range, on ouvre les rideaux, on corrige la lumière.</p>
+          <div class="fiche-titre"><strong id="ex-titre">Séjour : lumière corrigée, cadre rangé</strong><span id="ex-prix">compris dans l'Essentiel</span></div>
+          <p class="fiche-note" id="ex-note">Même pièce, mêmes meubles : lumière de fin de journée rattrapée, mug, courrier et câble retirés de l'image.</p>
           <p class="fiche-note">Démonstration sur un appartement imaginaire, créé de A à Z pour montrer le rendu : aucun logement réel, aucune photo de client.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="tarifs" style="background:var(--papier)">
-    <div class="wrap">
-      <h2>Trois formules, prix fixes</h2>
-      <p class="intro">Sans abonnement ni rendez-vous. Vous envoyez vos photos, vous recevez les fichiers prêts à publier.</p>
-      <div class="devis" style="background:var(--calque)">
-        <h3>Pour une annonce de vente ou de location</h3>
-        <p class="pour">Appartement, maison, chambre, location saisonnière.</p>
-
-        <div class="poste"><span class="nom">Essentiel<small>Jusqu'à 12 photos retouchées (lumière, couleurs, cadrage redressé, objets qui traînent retirés), remises dans le bon ordre, avec une vraie photo de couverture. Titre et texte de l'annonce réécrits.</small></span><span class="pointilles"></span><span class="prix">79 €</span></div>
-        <div class="poste vedette"><span class="nom">Annonce complète<small>L'Essentiel, plus deux pièces meublées virtuellement ou projetées après travaux, et le plan 3D si vous avez un plan ou un croquis coté. La formule la plus choisie.</small></span><span class="pointilles"></span><span class="prix">129 €</span></div>
-        <div class="poste"><span class="nom">Premium<small>L'Annonce complète, plus la visite vidéo pièce par pièce, une version verticale avec textes pour Instagram ou Facebook, et une retouche de votre choix.</small></span><span class="pointilles"></span><span class="prix">199 €</span></div>
-
-        <h3>À l'unité</h3>
-        <p class="pour">Pour compléter une formule ou pour un seul besoin.</p>
-        <div class="poste"><span class="nom">Pièce vide meublée<small>Une pièce vide montrée meublée, dans le style de votre choix.</small></span><span class="pointilles"></span><span class="prix">15 €<em>/ pièce</em></span></div>
-        <div class="poste"><span class="nom">Projection après travaux<small>Une pièce à rénover montrée refaite, pour aider l'acheteur à se projeter.</small></span><span class="pointilles"></span><span class="prix">19 €<em>/ pièce</em></span></div>
-        <div class="poste"><span class="nom">Plan 3D<small>Votre plan transformé en vue 3D meublée, avec le nom et la surface de chaque pièce. Un croquis coté à la main suffit.</small></span><span class="pointilles"></span><span class="prix">39 €</span></div>
-        <p class="bas">Paiement à la commande, par lien sécurisé. Remboursé sous 7 jours si le résultat ne vous convient pas. L'aperçu d'une de vos photos est offert pour juger sur pièce.</p>
-      </div>
-    </div>
-  </section>
 
   <section id="etapes">
     <div class="wrap">
@@ -302,20 +298,21 @@
 
   <section class="visite" id="visite">
     <div class="wrap">
-      <h2>La visite vidéo et la maquette 3D</h2>
-      <p class="intro">À partir des mêmes photos, on peut aller plus loin qu'une image fixe. Voici ce que ça donne sur l'appartement de démonstration.</p>
-      <div class="duo-visite">
+      <h2>La visite vidéo, le plan 3D et la maquette</h2>
+      <p class="intro">À partir des mêmes photos, on va plus loin qu'une image fixe. Voici ce que ça donne sur l'appartement de démonstration.</p>
+      <div class="trio">
         <figure>
-          <video src="visite-demo.mp4" poster="img/visite-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Visite vidéo de démonstration"></video>
-          <figcaption>Visite vidéo verticale, prête pour l'annonce, Instagram ou Facebook. Comprise dans la formule Premium.</figcaption>
+          <video src="visite-demo2.mp4" poster="img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration, séjour, cuisine et chambre"></video>
+          <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. Format vertical pour l'annonce et les réseaux.</figcaption>
         </figure>
-        <div>
-          <a class="carte-maquette" href="../maquette/" target="_blank" rel="noopener">
-            <img src="img/plan3d-apres.jpg" alt="Maquette 3D du logement, pièces nommées et mesurées" width="1100" height="640" loading="lazy">
-            <span>Ouvrir la maquette 3D<small>À faire tourner, avec une visite guidée. S'ouvre dans un nouvel onglet.</small></span>
-          </a>
-          <p class="fiche-note" style="margin-top:14px">La maquette se construit à partir de votre plan ou d'un croquis coté. Les meubles sont schématiques : elle sert à comprendre la circulation entre les pièces, pas à décorer.</p>
-        </div>
+        <figure>
+          <img src="img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées, en aperçu" width="1400" height="930" loading="lazy">
+          <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
+        </figure>
+        <figure>
+          <a class="maq" href="../maquette/" target="_blank" rel="noopener"><img src="img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
+          <figcaption><strong>Maquette 3D interactive</strong>À faire tourner et à zoomer, en lien sur l'annonce. <a href="../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -374,6 +371,28 @@
     </div>
   </section>
 
+  <section id="tarifs" style="background:var(--papier)">
+    <div class="wrap">
+      <h2>Trois formules, prix fixes</h2>
+      <p class="intro">Sans abonnement ni rendez-vous. Vous envoyez vos photos, vous recevez les fichiers prêts à publier.</p>
+      <div class="devis" style="background:var(--calque)">
+        <h3>Pour une annonce de vente ou de location</h3>
+        <p class="pour">Appartement, maison, chambre, location saisonnière.</p>
+
+        <div class="poste"><span class="nom">Essentiel<small>Jusqu'à 12 photos retouchées (lumière, couleurs, cadrage redressé, objets qui traînent retirés), remises dans le bon ordre, avec une vraie photo de couverture. Titre et texte de l'annonce réécrits.</small></span><span class="pointilles"></span><span class="prix">79 €</span></div>
+        <div class="poste vedette"><span class="nom">Annonce complète<small>L'Essentiel, plus deux pièces meublées virtuellement ou projetées après travaux, et le plan 3D si vous avez un plan ou un croquis coté. La formule la plus choisie.</small></span><span class="pointilles"></span><span class="prix">129 €</span></div>
+        <div class="poste"><span class="nom">Premium<small>L'Annonce complète, plus la visite vidéo pièce par pièce, une version verticale avec textes pour Instagram ou Facebook, et une retouche de votre choix.</small></span><span class="pointilles"></span><span class="prix">199 €</span></div>
+
+        <h3>À l'unité</h3>
+        <p class="pour">Pour compléter une formule ou pour un seul besoin.</p>
+        <div class="poste"><span class="nom">Pièce vide meublée<small>Une pièce vide montrée meublée, dans le style de votre choix.</small></span><span class="pointilles"></span><span class="prix">15 €<em>/ pièce</em></span></div>
+        <div class="poste"><span class="nom">Projection après travaux<small>Une pièce à rénover montrée refaite, pour aider l'acheteur à se projeter.</small></span><span class="pointilles"></span><span class="prix">19 €<em>/ pièce</em></span></div>
+        <div class="poste"><span class="nom">Plan 3D<small>Votre plan transformé en vue 3D meublée, avec le nom et la surface de chaque pièce. Un croquis coté à la main suffit.</small></span><span class="pointilles"></span><span class="prix">39 €</span></div>
+        <p class="bas">Paiement à la commande, par lien sécurisé. Remboursé sous 7 jours si le résultat ne vous convient pas. L'aperçu d'une de vos photos est offert pour juger sur pièce.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="wrap">
       <div>
@@ -422,10 +441,11 @@
   const CONTACT = { email: "arthur270.parois@gmail.com", whatsapp: "" }; // whatsapp au format international sans + : 336XXXXXXXX
 
   const exemples = [
-    { avant: "img/encombre-avant.jpg", apres: "img/encombre-apres.jpg", altA: "Photo d'origine : salon sombre, rideaux fermés, séchoir à linge et câbles au sol", altB: "Même salon rangé, rideaux ouverts, lumière corrigée", titre: "Salon rangé, lumière corrigée", prix: "compris dans l'Essentiel", note: "Même pièce, mêmes meubles : on range, on ouvre les rideaux, on corrige la lumière." },
+    { avant: "img/d2-sejour-avant.jpg", apres: "img/d2-sejour-apres.jpg", altA: "Photo d'origine : séjour sombre, quelques objets qui traînent", altB: "Même séjour, lumière corrigée, objets qui traînent retirés", titre: "Séjour : lumière corrigée, cadre rangé", prix: "compris dans l'Essentiel", note: "Même pièce, mêmes meubles : lumière de fin de journée rattrapée, mug, courrier et câble retirés de l'image." },
+    { avant: "img/d2-cuisine-avant.jpg", apres: "img/d2-cuisine-apres.jpg", altA: "Photo d'origine : cuisine terne, vaisselle et sac sur le plan de travail", altB: "Même cuisine, lumière corrigée, plan de travail dégagé", titre: "Cuisine : plan de travail dégagé", prix: "compris dans l'Essentiel", note: "Vaisselle, sac et torchon retirés, couleurs justes. Les meubles et le carrelage ne changent pas." },
+    { avant: "img/d2-chambre-avant.jpg", apres: "img/d2-chambre-apres.jpg", altA: "Photo d'origine : chambre grise, pull sur le lit, sac au sol", altB: "Même chambre, lumineuse, lit fait", titre: "Chambre : lit fait, lumière douce", prix: "compris dans l'Essentiel", note: "Pull, verre et sac retirés, lumière du jour rendue. Même lit, mêmes meubles." },
     { avant: "img/sejour-avant.jpg", apres: "img/sejour-apres.jpg", altA: "Séjour vide avec cheminée", altB: "Même séjour meublé virtuellement", titre: "Pièce vide, présentée meublée", prix: "15 € la pièce", note: "Cheminée, parquet et fenêtre inchangés. Mention « visuel non contractuel » fournie." },
-    { avant: "img/cuisine-avant.jpg", apres: "img/cuisine-apres.jpg", altA: "Cuisine datée des années 80", altB: "Même cuisine projetée après rénovation", titre: "Cuisine datée, projetée refaite", prix: "19 € la pièce", note: "Une idée de ce que peut devenir la pièce, pas un devis de travaux." },
-    { avant: "img/plan3d-avant.jpg", apres: "img/plan3d-apres.jpg", altA: "Maquette 3D murs entiers", altB: "Maquette 3D en coupe, pièces nommées et mesurées", titre: "Le logement en maquette 3D", prix: "39 €", note: "Murs, portes et fenêtres à leur place, surface de chaque pièce.", contenir: true }
+    { avant: "img/cuisine-avant.jpg", apres: "img/cuisine-apres.jpg", altA: "Cuisine datée des années 80", altB: "Même cuisine projetée après rénovation", titre: "Cuisine datée, projetée refaite", prix: "19 € la pièce", note: "Une idée de ce que peut devenir la pièce, pas un devis de travaux." }
   ];
 
   const comp = document.getElementById("comparateur");

@@ -47,7 +47,6 @@ body{background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-u
 <div class="outils" role="toolbar" aria-label="Vues">
   <button id="b-ens" aria-pressed="true">Vue d'ensemble</button>
   <button id="b-murs" aria-pressed="false">Murs entiers</button>
-  <button id="b-visite" class="jaune">Lancer la visite</button>
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -217,13 +216,13 @@ const bVis = document.getElementById('b-visite'), bEns = document.getElementById
 function lancer() {
   entiers = true; hauteurMurs(); bMurs.setAttribute('aria-pressed', 'true'); lampe.intensity = 6; ciel.intensity = 1.9;
   visite = {i: 0, t0: performance.now(), from: {p: camera.position.clone(), t: controls.target.clone()}};
-  controls.enabled = false; bVis.textContent = 'Arrêter la visite';
+  controls.enabled = false; if (bVis) bVis.textContent = 'Arrêter la visite';
 }
 function arreter(retour = true) {
-  visite = null; controls.enabled = true; bVis.textContent = 'Lancer la visite'; lampe.intensity = 0; ciel.intensity = 1.1;
+  visite = null; controls.enabled = true; if (bVis) bVis.textContent = 'Lancer la visite'; lampe.intensity = 0; ciel.intensity = 1.1;
   if (retour) { entiers = false; hauteurMurs(); bMurs.setAttribute('aria-pressed', 'false'); camera.position.copy(VUE.pos); controls.target.copy(VUE.tgt); }
 }
-bVis.addEventListener('click', () => visite ? arreter() : lancer());
+if (bVis) bVis.addEventListener('click', () => visite ? arreter() : lancer());
 bEns.addEventListener('click', () => { arreter(); bEns.setAttribute('aria-pressed', 'true'); });
 bMurs.addEventListener('click', () => { entiers = !entiers; hauteurMurs(); bMurs.setAttribute('aria-pressed', String(entiers)); });
 

@@ -260,6 +260,22 @@
     .calcul div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--beton); }
     .grille-prix th, .grille-prix td { padding: 14px 14px; }
   }
+
+  /* Galerie avant/après à onglets */
+  .galerie .onglets-g { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .galerie .onglets-g button { border:1.5px solid var(--beton); background:var(--papier); border-radius:999px; padding:9px 16px; font:600 14px/1 var(--texte); color:var(--encre); cursor:pointer; }
+  .galerie .onglets-g button[aria-selected=true] { background:var(--encre); border-color:var(--encre); color:#fff; }
+  .galerie .onglets-g button:hover { border-color:var(--encre); }
+  /* Trio vidéo / plan / maquette */
+  .trio { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr) minmax(0,1.3fr); gap:22px; align-items:start; margin-top:30px; }
+  .trio figure { margin:0; }
+  .trio video { width:100%; aspect-ratio:9/16; border-radius:var(--radius-l, 18px); background:#000; display:block; }
+  .trio img { width:100%; height:auto; border-radius:var(--radius-l, 18px); display:block; background:#fff; box-shadow:0 0 0 1px rgba(28,43,57,.08); }
+  .trio figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
+  .trio figcaption strong { display:block; color:var(--encre); font-size:16px; }
+  .trio a.maq { display:block; text-decoration:none; color:inherit; }
+  .trio a.maq:hover img { box-shadow:0 0 0 3px var(--metre); }
+  @media (max-width:900px) { .trio { grid-template-columns:minmax(0,1fr); } .trio video { max-width:320px; } }
 </style>
 </head>
 <body>
@@ -269,9 +285,9 @@
     <nav aria-label="Sections">
       <a href="#calcul">Le calcul</a>
       <a href="#livre">Ce que vous recevez</a>
-      <a href="#tarifs">Tarifs</a>
+      <a href="#en-plus">Vidéo et 3D</a>
       <a href="#marque-blanche">Marque blanche</a>
-      <a href="../annonces/#visite">Visite 3D</a>
+      <a href="#tarifs">Tarifs</a>
     </nav>
     <a class="btn btn-metre" href="#essai">Essai gratuit</a>
   </div>
@@ -287,14 +303,17 @@
       <p class="note-s">Deux photos d'un logement de votre choix, refaites gratuitement.</p>
     </div>
     <div>
-      <div class="duo" style="--p:50%">
-        <img src="../annonces/img/encombre-avant.jpg" alt="Photo d'origine : salon meublé, sombre, rideaux fermés, linge et câbles visibles" width="1100" height="803">
-        <img class="b" src="../annonces/img/encombre-apres.jpg" alt="Le même salon, mêmes meubles, rangé et éclairé" width="1100" height="803">
-        <span class="l"></span><span class="t g">Photo d'origine</span><span class="t d">Après</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparer la photo d'origine et la photo retouchée">
-        <span class="h" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+      <div class="galerie" data-paires="[{&quot;n&quot;: &quot;Séjour&quot;, &quot;a&quot;: &quot;../annonces/img/d2-sejour-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-sejour-apres.jpg&quot;, &quot;w&quot;: 1134, &quot;h&quot;: 864}, {&quot;n&quot;: &quot;Cuisine&quot;, &quot;a&quot;: &quot;../annonces/img/d2-cuisine-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-cuisine-apres.jpg&quot;, &quot;w&quot;: 970, &quot;h&quot;: 836}, {&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;../annonces/img/d2-chambre-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-chambre-apres.jpg&quot;, &quot;w&quot;: 1014, &quot;h&quot;: 864}]">
+        <div class="onglets-g" role="tablist" aria-label="Choisir la photo"><button type="button" role="tab" aria-selected="true">Séjour</button><button type="button" role="tab" aria-selected="false">Cuisine</button><button type="button" role="tab" aria-selected="false">Chambre</button></div>
+        <div class="duo" style="--p:50%;aspect-ratio:1134/864">
+          <img src="../annonces/img/d2-sejour-avant.jpg" alt="Séjour, avant" width="1134" height="864">
+          <img class="b" src="../annonces/img/d2-sejour-apres.jpg" alt="Séjour, après" width="1134" height="864">
+          <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+          <span class="h" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <p class="note-s">Même pièce, mêmes meubles : lumière corrigée et petits objets qui traînent retirés. Démonstration sur un logement imaginaire.</p>
       </div>
-      <p class="note-s">Même pièce, mêmes meubles. Démonstration sur un logement imaginaire.</p>
     </div>
   </div>
 </section>
@@ -321,9 +340,47 @@
       <li><strong>Cadre rangé</strong><span>Câbles, produits d'entretien, poubelles, linge qui traîne : retirés de l'image.</span></li>
       <li><strong>Ordre des photos et couverture</strong><span>Les trois premières photos sont celles qui font cliquer. On les choisit et on les met en tête.</span></li>
       <li><strong>Titre et texte réécrits</strong><span>Prêts à coller sur Airbnb, Booking et Abritel.</span></li>
-      <li><strong>Visite vidéo verticale, en option</strong><span>Pour l'annonce, Instagram et vos propres réseaux. <a href="../annonces/#visite">Voir un exemple</a></span></li>
-      <li><strong>Plan 3D ou maquette, en option</strong><span>À partir d'un plan ou d'un croquis coté. Utile pour les grands logements.</span></li>
+      <li><strong>Visite vidéo verticale, en option</strong><span>Pour l'annonce, Instagram et vos propres réseaux. <a href="#en-plus">Voir un exemple</a></span></li>
+      <li><strong>Plan 3D ou maquette, en option</strong><span>À partir d'un plan ou d'un croquis coté. <a href="#en-plus">Voir un exemple</a></span></li>
     </ul>
+  </div>
+</section>
+
+<section class="s" id="en-plus" style="background:var(--papier)">
+  <div class="wrap">
+    <h2>En plus des photos : la visite, le plan, la maquette</h2>
+    <p class="intro">Voici ce qu'on livre sur l'appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
+    <div class="trio">
+        <figure>
+          <video src="../annonces/visite-demo2.mp4" poster="../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration, séjour, cuisine et chambre"></video>
+          <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. Format vertical pour l'annonce et les réseaux.</figcaption>
+        </figure>
+        <figure>
+          <img src="../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées, en aperçu" width="1400" height="930" loading="lazy">
+          <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
+        </figure>
+        <figure>
+          <a class="maq" href="../annonces/../maquette/" target="_blank" rel="noopener"><img src="../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
+          <figcaption><strong>Maquette 3D interactive</strong>À faire tourner et à zoomer, en lien sur l'annonce. <a href="../annonces/../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
+        </figure>
+      </div>
+  </div>
+</section>
+
+
+<section class="s blanc" id="marque-blanche">
+  <div class="wrap">
+    <div>
+      <span class="badge-mb">Marque blanche</span>
+      <h2>Vos propriétaires ne voient que vous</h2>
+      <p>Les fichiers sont livrés sans aucune mention de WebReset. Vous les présentez comme une prestation de votre conciergerie, à vos propriétaires comme à vos futurs mandants, et vous fixez votre propre prix.</p>
+      <p>Une seule règle, la nôtre comme celle des plateformes : on améliore la photo, jamais le logement. Pas de pièce agrandie, pas de vue changée, pas de meuble ajouté dans un logement meublé.</p>
+    </div>
+    <div class="flux" style="grid-template-columns:minmax(0,1fr)">
+      <div><h3>Vous envoyez une liste</h3><p>Les liens des annonces, ou un dossier partagé avec les photos d'origine.</p></div>
+      <div><h3>On livre sous 48 h</h3><p>Un dossier par logement, prêt à publier : photos, ordre conseillé, texte.</p></div>
+      <div><h3>Une facture par mois</h3><p>Pour tout ce qui a été livré et validé. Rien pour un logement que vous refusez.</p></div>
+    </div>
   </div>
 </section>
 
@@ -344,23 +401,6 @@
     <p class="note-s">Prix nets. Si un logement ne vous convient pas une fois livré, il n'est pas facturé.</p>
   </div>
 </section>
-
-<section class="s blanc" id="marque-blanche">
-  <div class="wrap">
-    <div>
-      <span class="badge-mb">Marque blanche</span>
-      <h2>Vos propriétaires ne voient que vous</h2>
-      <p>Les fichiers sont livrés sans aucune mention de WebReset. Vous les présentez comme une prestation de votre conciergerie, à vos propriétaires comme à vos futurs mandants, et vous fixez votre propre prix.</p>
-      <p>Une seule règle, la nôtre comme celle des plateformes : on améliore la photo, jamais le logement. Pas de pièce agrandie, pas de vue changée, pas de meuble ajouté dans un logement meublé.</p>
-    </div>
-    <div class="flux" style="grid-template-columns:minmax(0,1fr)">
-      <div><h3>Vous envoyez une liste</h3><p>Les liens des annonces, ou un dossier partagé avec les photos d'origine.</p></div>
-      <div><h3>On livre sous 48 h</h3><p>Un dossier par logement, prêt à publier : photos, ordre conseillé, texte.</p></div>
-      <div><h3>Une facture par mois</h3><p>Pour tout ce qui a été livré et validé. Rien pour un logement que vous refusez.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="s essai" id="essai">
   <div class="wrap">
     <div>
@@ -387,8 +427,21 @@
   /* Coordonnées : à remplir. Tant qu'elles sont vides, le bouton affiche un message d'attente. */
   const CONTACT = { email: "arthur270.parois@gmail.com", tel: "06 22 99 86 63" };
   {
-    const d = document.querySelector('.duo'), r = d.querySelector('input');
-    r.addEventListener('input', () => d.style.setProperty('--p', r.value + '%'));
+
+  document.querySelectorAll('.galerie').forEach(g => {
+    const P = JSON.parse(g.dataset.paires), d = g.querySelector('.duo'), r = d.querySelector('input');
+    const [a, b] = d.querySelectorAll('img');
+    const set = v => { d.style.setProperty('--p', v + '%'); r.value = v; };
+    r.addEventListener('input', () => set(r.value));
+    d.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = d.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - k.left) / k.width * 100)).toFixed(1)); });
+    g.querySelectorAll('.onglets-g button').forEach((btn, i) => btn.addEventListener('click', () => {
+      g.querySelectorAll('.onglets-g button').forEach(x => x.setAttribute('aria-selected', x === btn));
+      const p = P[i]; a.src = p.a; b.src = p.b; a.alt = p.n + ', avant'; b.alt = p.n + ', après';
+      d.style.aspectRatio = p.w + '/' + p.h; set(50);
+    }));
+    P.forEach(p => { new Image().src = p.b; });
+  });
+
     const b = document.getElementById('cta-essai'), aide = document.getElementById('aide-contact');
     if (CONTACT.email) {
       b.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Essai gratuit pour un de nos logements')

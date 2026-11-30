@@ -73,6 +73,32 @@
   .btn-ligne:hover { background:rgba(255,255,255,.35); }
   footer { border-top:1px solid var(--beton); padding:22px 0 40px; font-size:14px; color:var(--gris); }
   footer .wrap { display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; }
+
+  /* Galerie avant/après à onglets */
+  .galerie .onglets-g { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .galerie .onglets-g button { border:1.5px solid var(--beton); background:var(--papier); border-radius:999px; padding:9px 16px; font:600 14px/1 var(--texte); color:var(--encre); cursor:pointer; }
+  .galerie .onglets-g button[aria-selected=true] { background:var(--encre); border-color:var(--encre); color:#fff; }
+  .galerie .onglets-g button:hover { border-color:var(--encre); }
+  /* Trio vidéo / plan / maquette */
+  .trio { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr) minmax(0,1.3fr); gap:22px; align-items:start; margin-top:30px; }
+  .trio figure { margin:0; }
+  .trio video { width:100%; aspect-ratio:9/16; border-radius:var(--radius-l, 18px); background:#000; display:block; }
+  .trio img { width:100%; height:auto; border-radius:var(--radius-l, 18px); display:block; background:#fff; box-shadow:0 0 0 1px rgba(28,43,57,.08); }
+  .trio figcaption { font-size:15px; color:var(--gris); margin-top:10px; }
+  .trio figcaption strong { display:block; color:var(--encre); font-size:16px; }
+  .trio a.maq { display:block; text-decoration:none; color:inherit; }
+  .trio a.maq:hover img { box-shadow:0 0 0 3px var(--metre); }
+  @media (max-width:900px) { .trio { grid-template-columns:minmax(0,1fr); } .trio video { max-width:320px; } }
+
+  .tarifs { padding:64px 0 0; }
+  .grille-prix { width:100%; border-collapse:collapse; background:var(--papier); border-radius:var(--r); overflow:hidden; box-shadow:0 0 0 1px rgba(28,43,57,.08); }
+  .grille-prix th, .grille-prix td { padding:15px 20px; text-align:left; border-bottom:1px solid #e5e9e7; font-size:16px; }
+  .grille-prix th { font-size:13px; color:var(--gris); font-weight:600; background:#f8faf9; }
+  .grille-prix td:last-child, .grille-prix th:last-child { text-align:right; white-space:nowrap; font:800 20px/1 var(--display); }
+  .grille-prix th:last-child { font:600 13px/1 var(--texte); }
+  .grille-prix small { display:block; color:var(--gris); font-size:14px; margin-top:3px; }
+  .grille-prix tr.fort td:last-child span { background:var(--metre); padding:4px 10px; border-radius:8px; }
+  .tarifs .note { font-size:14px; color:var(--gris); margin-top:12px; }
 </style>
 </head>
 <body>
@@ -84,31 +110,22 @@
 <header class="intro"><div class="wrap">
   <h1>L&#x27;Heure Bleue, retouchée.</h1>
   <p>Deux photos de votre annonce Airbnb L&#x27;Heure Bleue. Lumière et couleurs seulement : rien d&#x27;ajouté, rien d&#x27;enlevé.</p>
-  <span class="astuce"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Glissez le curseur jaune pour comparer</span>
+  <span class="astuce"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Choisissez la photo, puis glissez le curseur jaune</span>
 </div></header>
 
 <main>
-  <div class="wrap paires">
-    <figure class="paire">
-      <div class="duo" style="--p:50%;aspect-ratio:1196/900">
-        <img src="1-avant.jpg" alt="Chambre, avant" width="1196" height="900" >
-        <img class="b" src="1-apres.jpg" alt="Chambre, après" width="1196" height="900" >
-        <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
-        <span class="h" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Chambre">
+  <div class="wrap">
+    <div class="galerie" data-paires="[{&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;1-avant.jpg&quot;, &quot;b&quot;: &quot;1-apres.jpg&quot;, &quot;w&quot;: 1196, &quot;h&quot;: 900}, {&quot;n&quot;: &quot;Salon&quot;, &quot;a&quot;: &quot;2-avant.jpg&quot;, &quot;b&quot;: &quot;2-apres.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 900}]">
+        <div class="onglets-g" role="tablist" aria-label="Choisir la photo"><button type="button" role="tab" aria-selected="true">Chambre</button><button type="button" role="tab" aria-selected="false">Salon</button></div>
+        <div class="duo" style="--p:50%;aspect-ratio:1196/900">
+          <img src="1-avant.jpg" alt="Chambre, avant" width="1196" height="900">
+          <img class="b" src="1-apres.jpg" alt="Chambre, après" width="1196" height="900">
+          <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+          <span class="h" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <p class="note-s">Photos de votre annonce : lumière et couleurs seulement, rien d'ajouté ni d'enlevé.</p>
       </div>
-      <figcaption>Chambre</figcaption>
-    </figure>
-    <figure class="paire">
-      <div class="duo" style="--p:50%;aspect-ratio:1024/900">
-        <img src="2-avant.jpg" alt="Salon, avant" width="1024" height="900" loading="lazy">
-        <img class="b" src="2-apres.jpg" alt="Salon, après" width="1024" height="900" loading="lazy">
-        <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
-        <span class="h" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#1C2B39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Salon">
-      </div>
-      <figcaption>Salon</figcaption>
-    </figure>
   </div>
 
   <div class="wrap">
@@ -120,18 +137,37 @@
   </div>
 
   <section class="plus" id="video"><div class="wrap">
-    <h2>Aussi : visite vidéo et plan 3D.</h2>
-    <p>À partir des mêmes photos, je fais aussi des visites vidéo du logement et des plans 3D, utiles sur l'annonce, pour convaincre un propriétaire de vous confier son bien.</p>
-    <div class="grille">
-      <figure>
-        <video src="../../annonces/visite-demo.mp4" poster="../../annonces/img/visite-poster.jpg" controls playsinline preload="none"></video>
-        <figcaption>Visite vidéo verticale, logement de démonstration.</figcaption>
-      </figure>
-      <a class="carte3d" href="../../maquette/">
-        <img src="../../annonces/img/plan3d-apres.jpg" alt="Plan 3D d'un T2 de démonstration" loading="lazy">
-        <span>Plan 3D interactif, logement de démonstration <span aria-hidden="true">Ouvrir</span></span>
-      </a>
-    </div>
+    <h2>En plus des photos : la visite, le plan, la maquette.</h2>
+    <p>Voici ce que je livre sur un appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
+    <div class="trio">
+        <figure>
+          <video src="../../annonces/visite-demo2.mp4" poster="../../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration, séjour, cuisine et chambre"></video>
+          <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. Format vertical pour l'annonce et les réseaux.</figcaption>
+        </figure>
+        <figure>
+          <img src="../../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées, en aperçu" width="1400" height="930" loading="lazy">
+          <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
+        </figure>
+        <figure>
+          <a class="maq" href="../../annonces/../maquette/" target="_blank" rel="noopener"><img src="../../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
+          <figcaption><strong>Maquette 3D interactive</strong>À faire tourner et à zoomer, en lien sur l'annonce. <a href="../../annonces/../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
+        </figure>
+      </div>
+  </div></section>
+
+  <section class="tarifs" id="tarifs"><div class="wrap">
+    <h2>Les tarifs.</h2>
+    <table class="grille-prix">
+      <thead><tr><th>Volume dans le mois</th><th>Prix par logement</th></tr></thead>
+      <tbody>
+        <tr><td>1 à 4 logements<small>Annonce complète : photos retouchées, cadre rangé, ordre, couverture, texte</small></td><td>79 €</td></tr>
+        <tr class="fort"><td>5 à 19 logements<small>Le cas le plus courant pour une conciergerie locale</small></td><td><span>59 €</span></td></tr>
+        <tr><td>20 logements et plus<small>Interlocuteur unique et planning de livraison</small></td><td>49 €</td></tr>
+        <tr><td>Option visite vidéo<small>Par logement</small></td><td>+ 50 €</td></tr>
+        <tr><td>Option plan 3D et maquette<small>Par logement, à partir d'un plan ou d'un croquis coté</small></td><td>+ 39 €</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Prix nets, facture mensuelle, sans engagement. Livré en marque blanche. Si un logement ne vous convient pas une fois livré, il n'est pas facturé.</p>
   </div></section>
 
   <section class="oui"><div class="wrap">
@@ -152,16 +188,18 @@
 </div></footer>
 
 <script>
-  document.querySelectorAll('.duo').forEach(d => {
-    const r = d.querySelector('input');
+  document.querySelectorAll('.galerie').forEach(g => {
+    const P = JSON.parse(g.dataset.paires), d = g.querySelector('.duo'), r = d.querySelector('input');
+    const [a, b] = d.querySelectorAll('img');
     const set = v => { d.style.setProperty('--p', v + '%'); r.value = v; };
     r.addEventListener('input', () => set(r.value));
-    // à la souris, le curseur suit le pointeur sans avoir à cliquer
-    d.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const b = d.getBoundingClientRect();
-      set(Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)).toFixed(1));
-    });
+    d.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = d.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - k.left) / k.width * 100)).toFixed(1)); });
+    g.querySelectorAll('.onglets-g button').forEach((btn, i) => btn.addEventListener('click', () => {
+      g.querySelectorAll('.onglets-g button').forEach(x => x.setAttribute('aria-selected', x === btn));
+      const p = P[i]; a.src = p.a; b.src = p.b; a.alt = p.n + ', avant'; b.alt = p.n + ', après';
+      d.style.aspectRatio = p.w + '/' + p.h; set(50);
+    }));
+    P.forEach(p => { new Image().src = p.b; });
   });
 </script>
 </body>
