@@ -240,9 +240,12 @@ section.marine { background: var(--marine); color: var(--ivoire); background-ima
 
 /* Fin */
 .fin h2 { font-size: clamp(34px, 4.4vw, 62px); }
-.fin .bas { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 56px; align-items: end; margin-top: 30px; }
+.fin .bas { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 56px; align-items: start; margin-top: 34px; }
 .fin .bas .intro { margin: 0; }
 .fin .agir { display: grid; gap: 16px; justify-items: start; }
+.fin .signe { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; font-size: 14.5px; color: rgba(245, 242, 236, .7); }
+.fin .signe img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.fin .signe strong { display: block; font: 500 20px/1.2 var(--serif); color: var(--ivoire); }
 .fin .contact { margin: 0; font-size: 15px; color: rgba(245, 242, 236, .7); }
 .fin .contact a { color: var(--ivoire); text-decoration-color: var(--or); }
 @media (max-width: 760px) { .fin .bas { grid-template-columns: minmax(0, 1fr); } }
