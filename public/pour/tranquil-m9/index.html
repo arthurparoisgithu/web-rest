@@ -6,114 +6,115 @@
 <meta name="robots" content="noindex, nofollow">
 <title>WebReset · Préparé pour Tranquil at Home</title>
 <meta name="description" content="Proposition WebReset">
+<meta name="theme-color" content="#F5F2EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230F1E3D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='17' fill='%23B89969'%3EW%3C/text%3E%3C/svg%3E">
-
-<link rel="stylesheet" href="../../assets/wr.css">
+<link rel="preload" href="../../assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/wr.css?v=5">
+<script src="../../assets/wr.js?v=5" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="marque" href="../../conciergeries/">Web<i>Reset</i></a>
-  <span style="margin-left:auto;font-size:14px;color:var(--gris)">Préparé pour <strong style="color:var(--marine);font-weight:600">Tranquil at Home</strong></span>
+  <span class="pour">Préparé pour <strong>Tranquil at Home</strong></span>
 </div></header>
 
 <main>
 <section class="hero">
-  <span class="filigrane-n" aria-hidden="true">N°01</span>
   <div class="wrap">
-    <div>
+    <div class="texte">
       <p class="sur-titre">Pour Tranquil at Home</p>
-      <h1>L'Heure Bleue,<br><em>retouchée</em>.</h1>
+      <h1><span class="l" style="--i:0"><span>L'Heure Bleue,</span></span><span class="l" style="--i:1"><span><em>retouchée</em>.</span></span></h1>
       <p class="chapo">Deux photos de votre annonce Airbnb. Lumière et couleurs seulement, rien d'ajouté ni d'enlevé.</p>
-      <div class="actions"><a class="btn" href="#oui">Répondre « oui »</a><a class="lien-serif" href="#plus">la vidéo et la 3D</a></div>
+      <div class="actions"><a class="btn" href="#oui">Répondre « oui »</a><a class="lien-serif" href="#video">la vidéo et la 3D</a></div>
     </div>
-    <div><div class="galerie" data-paires="[{&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;1-avant.jpg&quot;, &quot;b&quot;: &quot;1-apres.jpg&quot;, &quot;w&quot;: 1196, &quot;h&quot;: 900}, {&quot;n&quot;: &quot;Salon&quot;, &quot;a&quot;: &quot;2-avant.jpg&quot;, &quot;b&quot;: &quot;2-apres.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 900}]">
+    <div class="visuel"><div class="galerie" data-paires="[{&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;1-avant.jpg&quot;, &quot;b&quot;: &quot;1-apres.jpg&quot;, &quot;w&quot;: 1196, &quot;h&quot;: 900}, {&quot;n&quot;: &quot;Salon&quot;, &quot;a&quot;: &quot;2-avant.jpg&quot;, &quot;b&quot;: &quot;2-apres.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 900}]">
         <div class="onglets-g" role="tablist" aria-label="Choisir la photo"><button type="button" role="tab" aria-selected="true">Chambre</button><button type="button" role="tab" aria-selected="false">Salon</button></div>
         <div class="duo" style="--p:50%;aspect-ratio:1196/900">
-          <img src="1-avant.jpg" alt="Chambre, avant" width="1196" height="900">
-          <img class="b" src="1-apres.jpg" alt="Chambre, après" width="1196" height="900">
-          <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
+          <img src="1-avant.jpg" alt="Chambre, avant" width="1196" height="900" fetchpriority="high">
+          <img class="b" src="1-apres.jpg" alt="Chambre, après" width="1196" height="900" fetchpriority="high">
+          <span class="f"></span><span class="t g">Avant</span><span class="t d">Après</span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
-          <span class="h" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <span class="h" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
         </div>
         <p class="note">Photos de votre annonce. Glissez le curseur pour comparer.</p>
       </div></div>
   </div>
 </section>
 
-<div class="filet-or"></div>
-
-<section class="s papier"><div class="wrap">
-  <span class="numero">N°02 · Pourquoi</span>
-  <h2><em>+19 %</em> de réservations.</h2>
-  <p class="intro">Et +21 % de revenus sur un an, en moyenne, pour les annonces avec des photos professionnelles. Source : Airbnb, programme Photographie professionnelle (sans garantie de résultat).</p>
-</div></section>
-
-<section class="s marine" id="plus"><div class="wrap">
-  <span class="numero">N°03 · En plus des photos</span>
-  <h2>La visite, le plan,<br><em>la maquette</em>.</h2>
-  <p class="intro">Sur un appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
-  <div class="trio">
-        <figure>
-          <video src="../../annonces/visite-demo2.mp4" poster="../../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration : séjour, cuisine, chambre"></video>
-          <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. En vertical, pour l'annonce et les réseaux.</figcaption>
-        </figure>
-        <figure>
-          <img src="../../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées" width="1400" height="930" loading="lazy">
-          <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
-        </figure>
-        <figure>
-          <a class="maq" href="../../maquette/" target="_blank" rel="noopener"><img src="../../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
-          <figcaption><strong>Maquette 3D interactive</strong>À faire tourner, en lien sur l'annonce. <a href="../../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
-        </figure>
-      </div>
-</div></section>
-
-<section class="s" id="tarifs"><div class="wrap">
-  <span class="numero">N°04 · Tarifs</span>
-  <h2>Un prix par logement,<br><em>dégressif</em>.</h2>
-  <div class="tarifs">
-        <div class="ligne"><span>1 à 4 logements dans le mois<small>Photos retouchées, cadre rangé, ordre, couverture, texte</small></span><b>79 €</b></div>
-        <div class="ligne fort"><span>5 à 19 logements</span><b>59 €</b></div>
-        <div class="ligne"><span>20 logements et plus<small>Interlocuteur unique, planning de livraison</small></span><b>49 €</b></div>
-        <div class="ligne opt"><span>Visite vidéo<small>Option, par logement</small></span><b>+ 50 €</b></div>
-        <div class="ligne opt"><span>Plan 3D et maquette<small>Option, d'après un plan ou un croquis coté</small></span><b>+ 39 €</b></div>
-      </div>
-      <p class="note" style="margin-top:18px">Prix nets, par logement. Une facture par mois, sans engagement. Un logement qui ne vous convient pas n'est pas facturé.</p>
-</div></section>
-
-<div class="filet-or"></div>
-
-<section class="s fin" id="oui"><div class="wrap">
-  <div>
-    <span class="numero">La suite</span>
-    <h2>Ça vous <em>intéresse</em> ?</h2>
-    <p class="intro">Répondez simplement « oui » : je vous en refais deux sur un autre logement, gratuitement.</p>
+<section class="s " id="pourquoi"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°01</i>Pourquoi</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Ce que changent</span></span><span class="l" style="--i:1"><span><em>de bonnes photos</em>.</span></span></h2>
+    <div class="chiffres deux">
+      <div><b>+19 %</b><p>de réservations en moyenne, pour les annonces avec des photos professionnelles.</p></div>
+      <div><b>+21 %</b><p>de revenus sur un an, en moyenne, pour ces mêmes annonces.</p></div>
+    </div>
+    <p class="note" style="margin-top:20px">Source : Airbnb, programme Photographie professionnelle. Sans garantie de résultat.</p>
   </div>
-  <div class="carte">
-    <p><strong style="color:var(--marine)">Arthur Parois, WebReset</strong><br>Photomonteur indépendant, à Carquefou.</p>
-    <a class="btn" href="mailto:arthur270.parois@gmail.com?subject=Oui%20%28Tranquil%20at%20Home%29&amp;body=Bonjour%20Arthur%2C%0A%0AOui%2C%20on%20veut%20bien%20voir%20le%20r%C3%A9sultat.%0A%0ALien%20d%27une%20annonce%20%28facultatif%29%20%3A%20%0A%0AMerci%2C">Répondre « oui » par e-mail</a>
-    <p class="contact">arthur270.parois@gmail.com · <a href="tel:+33622998663">06 22 99 86 63</a></p>
+</div></section>
+<section class="s marine" id="plus"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°02</i>En plus des photos</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>La visite, le plan,</span></span><span class="l" style="--i:1"><span><em>la maquette</em>.</span></span></h2>
+    <p class="intro">Sur un appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
+  </div>
+  <div class="trio large" id="video">
+    <figure class="vid">
+      <div class="film" data-etat="pause">
+        <video src="../../annonces/visite-demo2.mp4" poster="../../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration : séjour, cuisine, chambre"></video>
+        <button type="button" aria-label="Lire la visite vidéo"><svg class="i-lire" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l8.5-5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg></button>
+        <span class="avance"></span>
+      </div>
+      <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. En vertical, pour l'annonce et les réseaux.</figcaption>
+    </figure>
+    <div class="cote">
+      <figure class="item">
+        <img src="../../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées" width="1400" height="930" loading="lazy">
+        <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
+      </figure>
+      <figure class="item">
+        <a class="maq" href="../../maquette/" target="_blank" rel="noopener"><img src="../../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
+        <figcaption><strong>Maquette 3D interactive</strong>À faire tourner, en lien sur l'annonce. <a href="../../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+<section class="s " id="tarifs"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°03</i>Tarifs</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Un prix par logement,</span></span><span class="l" style="--i:1"><span><em>dégressif</em>.</span></span></h2>
+    <div class="tarifs">
+      <div class="ligne"><span>1 à 4 logements dans le mois<small>Photos retouchées, cadre rangé, ordre, couverture, texte</small></span><b>79 €</b></div>
+      <div class="ligne fort"><span>5 à 19 logements <i>le plus courant</i></span><b>59 €</b></div>
+      <div class="ligne"><span>20 logements et plus<small>Interlocuteur unique, planning de livraison</small></span><b>49 €</b></div>
+      <div class="ligne opt"><span>Visite vidéo<small>Option, par logement</small></span><b>+ 50 €</b></div>
+      <div class="ligne opt"><span>Plan 3D et maquette<small>Option, d'après un plan ou un croquis coté</small></span><b>+ 39 €</b></div>
+    </div>
+    <p class="note">Prix nets, par logement. Une facture par mois, sans engagement. Un logement qui ne vous convient pas n'est pas facturé.</p>
+  </div>
+</div></section>
+<section class="s marine fin" id="oui"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°04</i>La suite</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Ça vous <em>intéresse</em> ?</span></span></h2>
+    <div class="bas">
+      <p class="intro">Répondez simplement « oui » : je vous en refais deux sur un autre logement, gratuitement.</p>
+      <div class="agir">
+        <a class="btn btn-or" href="mailto:arthur270.parois@gmail.com?subject=Oui%20%28Tranquil%20at%20Home%29&amp;body=Bonjour%20Arthur%2C%0A%0AOui%2C%20on%20veut%20bien%20voir%20le%20r%C3%A9sultat.%0A%0ALien%20d%27une%20annonce%20%28facultatif%29%20%3A%20%0A%0AMerci%2C">Répondre « oui » par e-mail</a>
+        <p class="contact"><a href="mailto:arthur270.parois@gmail.com">arthur270.parois@gmail.com</a><br><a href="tel:+33622998663">06 22 99 86 63</a></p>
+      </div>
+    </div>
   </div>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <span>Arthur Parois, photomonteur indépendant · WebReset · Carquefou</span>
+  <a class="marque" href="../../conciergeries/">Web<i>Reset</i></a>
+  <span class="qui">Arthur Parois, photomonteur indépendant à Carquefou</span>
   <a href="../../conciergeries/">Toute l'offre conciergeries</a>
 </div></footer>
-<script>
-document.querySelectorAll('.galerie').forEach(g => {
-  const P = JSON.parse(g.dataset.paires), d = g.querySelector('.duo'), r = d.querySelector('input');
-  const [a, b] = d.querySelectorAll('img');
-  const set = v => { d.style.setProperty('--p', v + '%'); r.value = v; };
-  r.addEventListener('input', () => set(r.value));
-  d.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = d.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - k.left) / k.width * 100)).toFixed(1)); });
-  g.querySelectorAll('.onglets-g button').forEach((btn, i) => btn.addEventListener('click', () => {
-    g.querySelectorAll('.onglets-g button').forEach(x => x.setAttribute('aria-selected', x === btn));
-    const p = P[i]; a.src = p.a; b.src = p.b; a.alt = p.n + ', avant'; b.alt = p.n + ', après';
-    d.style.aspectRatio = p.w + '/' + p.h; set(50);
-  }));
-  P.forEach(p => { new Image().src = p.b; });
-});
-</script>
 </body>
 </html>

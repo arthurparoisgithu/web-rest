@@ -5,39 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WebReset · Les visuels d'annonces des conciergeries</title>
 <meta name="description" content="Photos d'annonces retouchées, visite vidéo et plan 3D pour les conciergeries. Sans photographe, en 48 h, en marque blanche.">
+<meta name="theme-color" content="#F5F2EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230F1E3D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='17' fill='%23B89969'%3EW%3C/text%3E%3C/svg%3E">
-
-<link rel="stylesheet" href="../assets/wr.css">
+<link rel="preload" href="../assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/wr.css?v=5">
+<script src="../assets/wr.js?v=5" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="marque" href="./">Web<i>Reset</i></a>
-  <nav aria-label="Sections"><a href="#exemples">Exemples</a><a href="#calcul">Le calcul</a><a href="#plus">Vidéo et 3D</a><a href="#marque-blanche">Marque blanche</a><a href="#tarifs">Tarifs</a></nav>
+  <nav aria-label="Sections"><a href="#calcul">Le calcul</a><a href="#recu">Le dossier</a><a href="#plus">Vidéo et 3D</a><a href="#marque-blanche">Marque blanche</a><a href="#tarifs">Tarifs</a></nav>
   <a class="btn" href="#essai">Essai gratuit</a>
 </div></header>
 
 <main>
 <section class="hero" id="exemples">
-  <span class="filigrane-n" aria-hidden="true">N°01</span>
   <div class="wrap">
-    <div>
-      <p class="sur-titre">Conciergeries · Nantes et la côte</p>
-      <h1>Vos annonces,<br><em>au niveau</em><br>de la meilleure.</h1>
+    <div class="texte">
+      <p class="sur-titre">Pour les conciergeries, à Nantes et sur la côte</p>
+      <h1><span class="l" style="--i:0"><span>Vos annonces,</span></span><span class="l" style="--i:1"><span><em>au niveau</em></span></span><span class="l" style="--i:2"><span>de la meilleure.</span></span></h1>
       <p class="chapo">Je retouche les photos de vos logements à partir de l'existant. Sans photographe, en 48 h, sous votre nom.</p>
       <div class="actions">
         <a class="btn" href="#essai">Tester sur un de vos logements</a>
         <a class="lien-serif" href="#tarifs">voir les tarifs</a>
       </div>
     </div>
-    <div>
-      <div class="galerie" data-paires="[{&quot;n&quot;: &quot;Séjour&quot;, &quot;a&quot;: &quot;../annonces/img/d2-sejour-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-sejour-apres.jpg&quot;, &quot;w&quot;: 1134, &quot;h&quot;: 864}, {&quot;n&quot;: &quot;Cuisine&quot;, &quot;a&quot;: &quot;../annonces/img/d2-cuisine-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-cuisine-apres.jpg&quot;, &quot;w&quot;: 970, &quot;h&quot;: 836}, {&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;../annonces/img/d2-chambre-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-chambre-apres.jpg&quot;, &quot;w&quot;: 1014, &quot;h&quot;: 864}]">
+    <div class="visuel">
+      <div class="galerie" data-paires="[{&quot;n&quot;: &quot;Séjour&quot;, &quot;a&quot;: &quot;../annonces/img/d2-sejour-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-sejour-apres.jpg&quot;, &quot;w&quot;: 1134, &quot;h&quot;: 864}, {&quot;n&quot;: &quot;Cuisine&quot;, &quot;a&quot;: &quot;../annonces/img/d2-cuisine-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-cuisine-apres.jpg&quot;, &quot;w&quot;: 970, &quot;h&quot;: 836}, {&quot;n&quot;: &quot;Chambre&quot;, &quot;a&quot;: &quot;../annonces/img/d2-chambre-avant.jpg&quot;, &quot;b&quot;: &quot;../annonces/img/d2-chambre-apres.jpg&quot;, &quot;w&quot;: 1014, &quot;h&quot;: 864}]" data-ratio="1">
         <div class="onglets-g" role="tablist" aria-label="Choisir la photo"><button type="button" role="tab" aria-selected="true">Séjour</button><button type="button" role="tab" aria-selected="false">Cuisine</button><button type="button" role="tab" aria-selected="false">Chambre</button></div>
-        <div class="duo" style="--p:50%;aspect-ratio:1134/864">
-          <img src="../annonces/img/d2-sejour-avant.jpg" alt="Séjour, avant" width="1134" height="864">
-          <img class="b" src="../annonces/img/d2-sejour-apres.jpg" alt="Séjour, après" width="1134" height="864">
-          <span class="l"></span><span class="t g">Avant</span><span class="t d">Après</span>
+        <div class="duo" style="--p:50%;aspect-ratio:5/4">
+          <img src="../annonces/img/d2-sejour-avant.jpg" alt="Séjour, avant" width="1134" height="864" fetchpriority="high">
+          <img class="b" src="../annonces/img/d2-sejour-apres.jpg" alt="Séjour, après" width="1134" height="864" fetchpriority="high">
+          <span class="f"></span><span class="t g">Avant</span><span class="t d">Après</span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
-          <span class="h" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <span class="h" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
         </div>
         <p class="note">Logement de démonstration. Même pièce, mêmes meubles : lumière corrigée, petits objets retirés.</p>
       </div>
@@ -45,106 +46,106 @@
   </div>
 </section>
 
-<div class="filet-or"></div>
-
-<section class="s papier" id="calcul"><div class="wrap">
-  <span class="numero">N°02 · Le calcul</span>
-  <h2>Moins cher qu'un mois<br>de <em>commission</em>.</h2>
-  <div class="chiffres">
-    <div><b>792 €</b><p>de revenu moyen par mois pour un logement en courte durée à Nantes. <a href="https://www.guestready.com/fr/conciergerie-airbnb/nantes/">GuestReady</a></p></div>
-    <div><b>~20 %</b><p>de commission pour la plupart des conciergeries nantaises, soit environ 160 € par mois. <a href="https://toploc.com/blog/conciergerie/conciergerie-nantes">Toploc</a></p></div>
-    <div><b>120–280 €</b><p>pour un photographe sur place. Ici, à partir de 49 € le logement, à distance. <a href="https://www.houst.com/blog/annonce-airbnb">Houst</a></p></div>
+<section class="s " id="calcul"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°01</i>Le calcul</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Moins cher qu'un mois</span></span><span class="l" style="--i:1"><span>de <em>commission</em>.</span></span></h2>
+    <div class="chiffres">
+      <div><b>792 €</b><p>de revenu moyen par mois pour un logement en courte durée à Nantes. <a href="https://www.guestready.com/fr/conciergerie-airbnb/nantes/">Source GuestReady</a></p></div>
+      <div><b>~20 %</b><p>de commission pour la plupart des conciergeries nantaises, soit environ 160 € par mois. <a href="https://toploc.com/blog/conciergerie/conciergerie-nantes">Source Toploc</a></p></div>
+      <div><b>120–280 €</b><p>pour un photographe sur place. Ici, à partir de 49 € le logement, à distance. <a href="https://www.houst.com/blog/annonce-airbnb">Source Houst</a></p></div>
+    </div>
   </div>
 </div></section>
-
-<section class="s" id="recu"><div class="wrap">
-  <span class="numero">N°03 · Ce que vous recevez</span>
-  <h2>Un dossier par logement,<br><em>prêt à publier</em>.</h2>
-  <div class="livrables">
-    <div><h3>Photos retouchées</h3><p>Lumière, couleurs, verticales. En haute définition.</p></div>
-    <div><h3>Cadre rangé</h3><p>Câbles, linge, objets qui traînent : retirés. Rien d'ajouté.</p></div>
-    <div><h3>Ordre et couverture</h3><p>Les trois photos qui font cliquer, en tête.</p></div>
-    <div><h3>Texte réécrit</h3><p>Titre et description prêts pour Airbnb et Booking.</p></div>
+<section class="s " id="recu"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°02</i>Le dossier</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Un dossier par logement,</span></span><span class="l" style="--i:1"><span><em>prêt à publier</em>.</span></span></h2>
+    <div class="rangs">
+      <div><h3>Photos retouchées</h3><p>Lumière, couleurs, verticales. En haute définition.</p></div>
+      <div><h3>Cadre rangé</h3><p>Câbles, linge, objets qui traînent : retirés. Rien d'ajouté.</p></div>
+      <div><h3>Ordre et couverture</h3><p>Les trois photos qui font cliquer, en tête.</p></div>
+      <div><h3>Texte réécrit</h3><p>Titre et description prêts pour Airbnb et Booking.</p></div>
+    </div>
   </div>
 </div></section>
-
 <section class="s marine" id="plus"><div class="wrap">
-  <span class="numero">N°04 · En plus des photos</span>
-  <h2>La visite, le plan,<br><em>la maquette</em>.</h2>
-  <p class="intro">Sur l'appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
-  <div class="trio">
-        <figure>
-          <video src="../annonces/visite-demo2.mp4" poster="../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration : séjour, cuisine, chambre"></video>
-          <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. En vertical, pour l'annonce et les réseaux.</figcaption>
-        </figure>
-        <figure>
-          <img src="../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées" width="1400" height="930" loading="lazy">
-          <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
-        </figure>
-        <figure>
-          <a class="maq" href="../maquette/" target="_blank" rel="noopener"><img src="../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
-          <figcaption><strong>Maquette 3D interactive</strong>À faire tourner, en lien sur l'annonce. <a href="../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
-        </figure>
+  <span class="regle"></span>
+  <p class="rail"><i>N°03</i>En plus des photos</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>La visite, le plan,</span></span><span class="l" style="--i:1"><span><em>la maquette</em>.</span></span></h2>
+    <p class="intro">Sur l'appartement de démonstration, à partir des mêmes photos. Le même travail se fait sur vos logements.</p>
+  </div>
+  <div class="trio large" id="video">
+    <figure class="vid">
+      <div class="film" data-etat="pause">
+        <video src="../annonces/visite-demo2.mp4" poster="../annonces/img/visite-demo2-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Visite vidéo de démonstration : séjour, cuisine, chambre"></video>
+        <button type="button" aria-label="Lire la visite vidéo"><svg class="i-lire" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l8.5-5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg></button>
+        <span class="avance"></span>
       </div>
-</div></section>
-
-<section class="s papier" id="marque-blanche"><div class="wrap">
-  <span class="numero">N°05 · Marque blanche</span>
-  <h2>Vos propriétaires<br>ne voient <em>que vous</em>.</h2>
-  <p class="intro">Aucune mention de WebReset sur les fichiers. Vous fixez votre prix. Une règle : on améliore la photo, jamais le logement.</p>
-  <div class="etapes" style="color:var(--marine)">
-    <div><span class="n">I.</span><h3>Vous envoyez une liste</h3><p style="color:var(--gris)">Les liens des annonces, ou un dossier partagé.</p></div>
-    <div><span class="n">II.</span><h3>Je livre sous 48 h</h3><p style="color:var(--gris)">Photos, ordre conseillé, texte, par logement.</p></div>
-    <div><span class="n">III.</span><h3>Une facture par mois</h3><p style="color:var(--gris)">Pour ce qui est livré et validé, rien d'autre.</p></div>
+      <figcaption><strong>Visite vidéo, 15 s</strong>Séjour, cuisine, chambre, d'un seul trait. En vertical, pour l'annonce et les réseaux.</figcaption>
+    </figure>
+    <div class="cote">
+      <figure class="item">
+        <img src="../annonces/img/plan3d-demo.jpg" alt="Plan 3D meublé du T2 de démonstration, pièces nommées et mesurées" width="1400" height="930" loading="lazy">
+        <figcaption><strong>Plan 3D meublé</strong>Pièces nommées et mesurées, d'après votre plan ou un croquis coté. Fichier HD livré après accord.</figcaption>
+      </figure>
+      <figure class="item">
+        <a class="maq" href="../maquette/" target="_blank" rel="noopener"><img src="../annonces/img/maquette-apercu.jpg" alt="Maquette 3D interactive du T2 de démonstration" width="1000" height="630" loading="lazy"></a>
+        <figcaption><strong>Maquette 3D interactive</strong>À faire tourner, en lien sur l'annonce. <a href="../maquette/" target="_blank" rel="noopener">Ouvrir la maquette</a></figcaption>
+      </figure>
+    </div>
   </div>
 </div></section>
-
-<section class="s" id="tarifs"><div class="wrap">
-  <span class="numero">N°06 · Tarifs</span>
-  <h2>Un prix par logement,<br><em>dégressif</em>.</h2>
-  <div class="tarifs">
-        <div class="ligne"><span>1 à 4 logements dans le mois<small>Photos retouchées, cadre rangé, ordre, couverture, texte</small></span><b>79 €</b></div>
-        <div class="ligne fort"><span>5 à 19 logements</span><b>59 €</b></div>
-        <div class="ligne"><span>20 logements et plus<small>Interlocuteur unique, planning de livraison</small></span><b>49 €</b></div>
-        <div class="ligne opt"><span>Visite vidéo<small>Option, par logement</small></span><b>+ 50 €</b></div>
-        <div class="ligne opt"><span>Plan 3D et maquette<small>Option, d'après un plan ou un croquis coté</small></span><b>+ 39 €</b></div>
-      </div>
-      <p class="note" style="margin-top:18px">Prix nets, par logement. Une facture par mois, sans engagement. Un logement qui ne vous convient pas n'est pas facturé.</p>
-</div></section>
-
-<div class="filet-or"></div>
-
-<section class="s fin" id="essai"><div class="wrap">
-  <div>
-    <span class="numero">Essai gratuit</span>
-    <h2>Choisissez le logement<br>dont les photos vous plaisent <em>le moins</em>.</h2>
-    <p class="intro">Je vous renvoie deux photos retouchées sous 24 h. Elles sont à vous, même si on s'arrête là.</p>
+<section class="s " id="marque-blanche"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°04</i>Marque blanche</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Vos propriétaires</span></span><span class="l" style="--i:1"><span>ne voient <em>que vous</em>.</span></span></h2>
+    <p class="intro">Aucune mention de WebReset sur les fichiers. Vous fixez votre prix. Une règle : on améliore la photo, jamais le logement.</p>
+    <div class="etapes">
+      <div><span class="n">I.</span><h3>Vous envoyez une liste</h3><p>Les liens des annonces, ou un dossier partagé.</p></div>
+      <div><span class="n">II.</span><h3>Je livre sous 48 h</h3><p>Photos, ordre conseillé, texte, par logement.</p></div>
+      <div><span class="n">III.</span><h3>Une facture par mois</h3><p>Pour ce qui est livré et validé, rien d'autre.</p></div>
+    </div>
   </div>
-  <div class="carte">
-    <p><strong style="color:var(--marine)">Arthur Parois, WebReset</strong><br>Basé à Carquefou. Tout se fait à distance.</p>
-    <a class="btn" href="mailto:arthur270.parois@gmail.com?subject=Essai%20gratuit%20pour%20un%20de%20nos%20logements&amp;body=Bonjour%20Arthur%2C%0A%0ALien%20de%20l%27annonce%20%C3%A0%20tester%20%3A%20%0A%0ANombre%20de%20logements%20g%C3%A9r%C3%A9s%20%3A%20%0AVille%20%3A%20%0A%0AMerci%2C">Demander l'essai par e-mail</a>
-    <p class="contact">arthur270.parois@gmail.com · <a href="tel:+33622998663">06 22 99 86 63</a></p>
+</div></section>
+<section class="s " id="tarifs"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°05</i>Tarifs</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Un prix par logement,</span></span><span class="l" style="--i:1"><span><em>dégressif</em>.</span></span></h2>
+    <div class="tarifs">
+      <div class="ligne"><span>1 à 4 logements dans le mois<small>Photos retouchées, cadre rangé, ordre, couverture, texte</small></span><b>79 €</b></div>
+      <div class="ligne fort"><span>5 à 19 logements <i>le plus courant</i></span><b>59 €</b></div>
+      <div class="ligne"><span>20 logements et plus<small>Interlocuteur unique, planning de livraison</small></span><b>49 €</b></div>
+      <div class="ligne opt"><span>Visite vidéo<small>Option, par logement</small></span><b>+ 50 €</b></div>
+      <div class="ligne opt"><span>Plan 3D et maquette<small>Option, d'après un plan ou un croquis coté</small></span><b>+ 39 €</b></div>
+    </div>
+    <p class="note">Prix nets, par logement. Une facture par mois, sans engagement. Un logement qui ne vous convient pas n'est pas facturé.</p>
+  </div>
+</div></section>
+<section class="s marine fin" id="essai"><div class="wrap">
+  <span class="regle"></span>
+  <p class="rail"><i>N°06</i>Essai gratuit</p>
+  <div class="corps">
+    <h2><span class="l" style="--i:0"><span>Choisissez le logement</span></span><span class="l" style="--i:1"><span>dont les photos vous plaisent</span></span><span class="l" style="--i:2"><span><em>le moins</em>.</span></span></h2>
+    <div class="bas">
+      <p class="intro">Je vous renvoie deux photos retouchées sous 24 h. Elles sont à vous, même si on s'arrête là.</p>
+      <div class="agir">
+        <a class="btn btn-or" href="mailto:arthur270.parois@gmail.com?subject=Essai%20gratuit%20pour%20un%20de%20nos%20logements&amp;body=Bonjour%20Arthur%2C%0A%0ALien%20de%20l%27annonce%20%C3%A0%20tester%20%3A%20%0A%0ANombre%20de%20logements%20g%C3%A9r%C3%A9s%20%3A%20%0AVille%20%3A%20%0A%0AMerci%2C">Demander l'essai par e-mail</a>
+        <p class="contact"><a href="mailto:arthur270.parois@gmail.com">arthur270.parois@gmail.com</a><br><a href="tel:+33622998663">06 22 99 86 63</a></p>
+      </div>
+    </div>
   </div>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <span>Arthur Parois, photomonteur indépendant · WebReset · Carquefou</span>
+  <a class="marque" href="./">Web<i>Reset</i></a>
+  <span class="qui">Arthur Parois, photomonteur indépendant à Carquefou</span>
   <a href="../annonces/">Vous êtes propriétaire d'un seul logement ?</a>
 </div></footer>
-<script>
-document.querySelectorAll('.galerie').forEach(g => {
-  const P = JSON.parse(g.dataset.paires), d = g.querySelector('.duo'), r = d.querySelector('input');
-  const [a, b] = d.querySelectorAll('img');
-  const set = v => { d.style.setProperty('--p', v + '%'); r.value = v; };
-  r.addEventListener('input', () => set(r.value));
-  d.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = d.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - k.left) / k.width * 100)).toFixed(1)); });
-  g.querySelectorAll('.onglets-g button').forEach((btn, i) => btn.addEventListener('click', () => {
-    g.querySelectorAll('.onglets-g button').forEach(x => x.setAttribute('aria-selected', x === btn));
-    const p = P[i]; a.src = p.a; b.src = p.b; a.alt = p.n + ', avant'; b.alt = p.n + ', après';
-    d.style.aspectRatio = p.w + '/' + p.h; set(50);
-  }));
-  P.forEach(p => { new Image().src = p.b; });
-});
-</script>
 </body>
 </html>
