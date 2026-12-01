@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /avis
+
+Sitemap: https://arthurparoisgithu.github.io/web-rest/sitemap.xml
